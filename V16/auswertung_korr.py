@@ -128,7 +128,7 @@ plt.tight_layout()
 plt.savefig('druck_spannung_mit_ohne_folie.png', dpi=300)
 plt.close()
 
-# 4. RUTHERFORD-STREUUNG (MIT EXAKTEM RAUMWINKEL)
+# 4. RUTHERFORD-STREUUNG (PROPORTIONALITÄT ZUR ZÄHLRATE)
 theta_ruth = np.array([20.0, 15.0, 14.0, 10.0, 9.0, 8.0, 7.0, 6.0])
 N_ruth = np.array([72, 136, 120, 1111, 529, 1112, 1107, 1165])
 t_ruth = np.array([900, 900, 900, 1810, 630, 750, 550, 400])
@@ -136,40 +136,27 @@ t_ruth = np.array([900, 900, 900, 1810, 630, 750, 550, 400])
 R_ruth = N_ruth / t_ruth
 dR_ruth = np.sqrt(N_ruth) / t_ruth
 
-d_det = 1.0e-2    # m (Durchmesser)
-r_FD = 4.1e-2     # m (Folie zu Detektor)
-
-omega_det = 2.0 * np.pi * (1.0 - r_FD / np.sqrt(r_FD**2 + (d_det / 2.0)**2))
-
-dsigma_exp = R_ruth / (R0 * N_Au * dx * omega_det)
-ddsigma_exp = dsigma_exp * np.sqrt((dR_ruth / R_ruth)**2 + (dR0 / R0)**2 + (ddx / dx)**2)
-
-dsigma_exp_barn = dsigma_exp * 1e28
-ddsigma_exp_barn = ddsigma_exp * 1e28
-
-def rutherford_theo(theta_deg):
+def rutherford_rate(theta_deg, C):
     theta_rad = np.deg2rad(theta_deg)
-    prefactor = (1.0 / (4.0 * np.pi * eps_0)**2) * (z_alpha * Z_Au * e_charge**2 / (4.0 * E_alpha_J))**2
-    return (prefactor / np.sin(theta_rad / 2.0)**4) * 1e28  # in barn/sr
+    return C / (np.sin(theta_rad / 2.0) ** 4)
 
-dsigma_theo_barn = rutherford_theo(theta_ruth)
-abweichung_pct = (dsigma_exp_barn - dsigma_theo_barn) / dsigma_theo_barn * 100.0
+popt_r, pcov_r = curve_fit(rutherford_rate, theta_ruth, R_ruth, p0=[3e-5],
+                           sigma=dR_ruth, absolute_sigma=True)
+C_fit = popt_r[0]
+dC_fit = np.sqrt(pcov_r[0, 0])
 
-print("4. RUTHERFORD-STREUUNG (MIT EXAKTEM RAUMWINKEL)")
-print(f"Omega_det = {omega_det:.4e} sr")
-print(f"{'Theta':>6} | {'Exp (b/sr)':>22} | {'Theo (b/sr)':>12} | {'Abw (%)':>8}")
-print("-" * 58)
-for th, exp_v, dexp_v, theo_v, abw in zip(theta_ruth, dsigma_exp_barn, ddsigma_exp_barn, dsigma_theo_barn, abweichung_pct):
-    print(f"{th:6.1f} | {exp_v:9.2e} +/- {dexp_v:8.2e} | {theo_v:12.2e} | {abw:8.2f}")
+print("4. RUTHERFORD-STREUUNG (ZÄHLRATEN-FIT)")
+print(f"C = ({C_fit*1e5:.3f} +/- {dC_fit*1e5:.3f})e-5 1/s\n")
 
 th_plot = np.linspace(5.5, 21.0, 500)
 plt.figure(figsize=(8, 5))
-plt.errorbar(theta_ruth, dsigma_exp_barn, yerr=ddsigma_exp_barn, fmt='o', markersize=4,
-             color='tab:blue', ecolor='tab:blue', capsize=2.5, label='Experimentell')
-plt.plot(th_plot, rutherford_theo(th_plot), '-', color='tab:orange', linewidth=1.8, label='Theorie (Rutherford)')
+plt.errorbar(theta_ruth, R_ruth, yerr=dR_ruth, fmt='o', markersize=4,
+             color='tab:blue', ecolor='tab:blue', capsize=2.5, label='Messwerte')
+plt.plot(th_plot, rutherford_rate(th_plot, C_fit), '-', color='tab:orange',
+         linewidth=1.8, label=r'Fit: $R(\Theta) \propto \sin^{-4}(\Theta/2)$')
 plt.yscale('log')
 plt.xlabel(r'Streuwinkel $\Theta$ / $^\circ$')
-plt.ylabel(r'$\frac{\mathrm{d}\sigma}{\mathrm{d}\Omega}$ / $\mathrm{b\,sr^{-1}}$')
+plt.ylabel(r'Zählrate $R$ / $\mathrm{s}^{-1}$')
 plt.legend()
 plt.grid(True, which='both', alpha=0.3)
 plt.tight_layout()
