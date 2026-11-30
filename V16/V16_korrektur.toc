@@ -1,0 +1,20 @@
+\babel@toc {ngerman}{}\relax 
+\contentsline {section}{\numberline {1}Zielsetzung}{1}{section.1}%
+\contentsline {section}{\numberline {2}Theorie}{1}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Energieverlust und Bethe-Bloch-Gleichung}{1}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Rutherford-Streuung}{4}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Aktivität und radioaktiver Zerfall}{5}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Versuchsaufbau}{7}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Streukammer}{7}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Messelektronik und Signalverarbeitung}{9}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Vakuumsystem und Pumpentechnik}{9}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Durchführung}{11}{section.4}%
+\contentsline {section}{\numberline {5}Auswertung}{12}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Darstellung am Oszilloskop}{12}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Strahlungsprofil und Winkelkalibrierung}{14}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Aktivität der Americium-241-Probe}{15}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Bestimmung der Foliendicke}{16}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Rutherford-Streuung}{18}{subsection.5.5}%
+\contentsline {section}{\numberline {6}Diskussion}{20}{section.6}%
+\contentsline {section}{\nonumberline Literatur}{22}{section*.20}%
+\providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
