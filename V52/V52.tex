@@ -17,21 +17,111 @@
 \pagenumbering{arabic}
 
 \section{Zielsetzung}
-
-
-
-
-
-
+In diesem Versuch bestimmen wir die Leitungskonstanten, Längen und Dämpfung verschiedener Koaxialkabel und untersuchen, wie sich Spannungspulse bei unterschiedlichen Abschlüssen sowie bei Mehrfachreflexionen ausbreiten.
 
 \section{Theorie}
+\subsection{Koaxialkabel }
+Wenn man hochfrequente Wechselströme übertragen möchte, reicht ein einfacher gerader Draht nicht mehr aus, dieser wirkt dann wie ein Hertz'scher Dipol und strahlt einen Großteil der Energie in den Raum ab, wobei die abgestrahlte Leistung mit der vierten Potenz der Frequenz ($\propto \omega^4$) wächst~\cite{demtroeder}. Um diese Abstrahlverluste zu vermeiden, nutzt man Koaxialkabel. Ein solches Kabel besteht aus einem dünnen Innenleiter mit Radius $a$, der konzentrisch von einem Außenleiter mit Radius $b$, bei flexiblen Kabeln meist mit einem Drahtgeflecht umgeben ist~\cite{demtroeder}. Dazwischen sitzt ein isolierendes Dielektrikum mit der relativen Permittivität $\varepsilon_r > 1$, und außen schützt eine isolierende Schutzhülle das Kabel (siehe Abb.~\ref{fig:koaxial})~\cite{demtroeder}.
+Wird der Außenleiter geerdet und an den Innenleiter ein Potential angelegt, stehen die elektrischen Feldlinien radial zwischen den beiden Leitern, während das elektrische Feld außerhalb des Kabels ($r > b$) komplett verschwindet, da sich die entgegengesetzten Ladungen von Innen- und Außenleiter nach außen hin aufheben~\cite{demtroeder}. Die magnetischen Feldlinien verlaufen als konzentrische Kreise um den Innenleiter~\cite{demtroeder}. Weil sowohl das elektrische Feld $\vec{E}$ als auch das Magnetfeld $\vec{B}$ senkrecht zur Ausbreitungsrichtung entlang des Kabels stehen, breiten sich die Signale im Koaxialkabel als sogenannte TEM-Moden (transversal-elektromagnetische Moden) aus~\cite{demtroeder}.
 
-\section{Versuchsaufbau}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth]{koaxial_demtroeder.png}
+    \caption{Schematischer Aufbau eines Koaxialkabels mit Innenleiter, Dielektrikum, Außenleiter \cite{demtroeder}.}
+    \label{fig:koaxial}
+\end{figure}
+Um die elektrischen Eigenschaften einer langen Leitung mathematisch zu beschreiben, zerlegt man sie gedanklich in unendlich kurze Leitungselemente der Länge $\mathrm{d}z$~\cite[S.~G40]{huette}. Jedes dieser Stücke lässt sich durch ein Ersatzschaltbild aus vier auf die Länge bezogenen Kenngrößen darstellen (siehe Abb.~\ref{fig:ersatzschaltbild})~\cite[S.~G40]{huette}. Im Längszweig liegen der Widerstandsbelag $R'$ in $\Omega/\text{m}$, der den ohmschen Widerstand von Hin- und Rückleitung zusammenfasst, und der Induktivitätsbelag $L'$ in $\text{H/m}$ in Reihe~\cite[S.~G40]{huette}. Parallel dazu wirken im Querzweig zwischen Hin- und Rückleitung der Kapazitätsbelag $C'$ in $\text{F/m}$ sowie der Ableitungsbelag $G'$ in $\text{S/m}$, der den Leitwert durch das Dielektrikum zwischen beiden Leitern beschreibt~\cite[S.~G40]{huette}. Belag bedeutet dabei einfach, dass diese Größen nicht als Gesamtwert für das ganze Kabel, sondern auf die Länge bezogen also pro Meter angegeben werden, sodass man die Eigenschaften eines Kabeltyps unabhängig von seiner tatsächlichen Länge beschreiben kann. Bei verlustarmen Leitungen sind sowohl der Widerstandsbelag als auch der Ableitungsbelag sehr klein gegenüber den Blindanteilen $\omega L' \gg R'$ und $\omega C' \gg G'$~\cite[S.~G41]{huette}.
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth]{ersatzschaltbild_anleitung.png}
+    \caption{Ersatzschaltbild eines differentiellen Leitungsstücks der Länge $\mathrm{d}z$ mit den vier Leitungsbelägen $R'$, $L'$, $C'$ und $G'$~\cite{tudoV52}.}
+    \label{fig:ersatzschaltbild}
+\end{figure}
+Wendet man die beiden Kirchhoff'schen Regeln auf das Ersatzschaltbild eines differentiellen Leitungsstücks $\mathrm{d}z$ an, erhält man zwei gekoppelte Differenzialgleichungen für die orts- und zeitabhängige Spannung $u(z,t)$ sowie den Strom $i(z,t)$~\cite[S.~G40]{huette}. Geht man von sinusförmigen Signalen mit der Kreisfrequenz $\omega$ aus und kombiniert beide Gleichungen, ergibt sich die sogenannte Telegraphengleichung für die komplexen Amplituden $U(z)$ und $I(z)$
+\begin{equation}
+    \frac{\mathrm{d}^2 U(z)}{\mathrm{d}z^2} - \gamma^2 U(z) = 0 \quad \text{bzw.} \quad \frac{\mathrm{d}^2 I(z)}{\mathrm{d}z^2} - \gamma^2 I(z) = 0
+\end{equation}
+mit dem komplexen Ausbreitungskoeffizienten $\gamma = \sqrt{(R' + \mathrm{j}\omega L')(G' + \mathrm{j}\omega C')}$~\cite[S.~G40]{huette}. Die allgemeine Lösung dieser Wellengleichung setzt sich aus einer in positive $z$-Richtung hinlaufenden Welle der Hauptwelle und einer in entgegengesetzte Richtung rücklaufenden Welle der Echowelle zusammen
+\begin{equation}
+    U(z) = U_p \mathrm{e}^{-\gamma z} + U_r \mathrm{e}^{\gamma z}
+\end{equation}
+wobei sich der zugehörige Strom über den Wellenwiderstand $Z_0 = \sqrt{\frac{R' + \mathrm{j}\omega L'}{G' + \mathrm{j}\omega C'}}$ ergibt~\cite[S.~G40--G41]{huette}. Zerlegt man den Ausbreitungskoeffizienten in seinen Real- und Imaginärteil, also $\gamma = \alpha + \mathrm{j}\beta$, beschreibt der Dämpfungskoeffizient $\alpha$ die exponentielle Abnahme der Signalamplitude entlang des Kabels ($\propto \mathrm{e}^{-\alpha z}$), während der Phasenkoeffizient $\beta$ die Phasengeschwindigkeit $v = \omega / \beta$ festlegt~\cite[S.~G41]{huette}.
 
+Für verlustarme Leitungen mit $\omega L' \gg R'$ und $\omega C' \gg G'$ vereinfachen sich diese Ausdrücke deutlich zu $Z_0 \approx \sqrt{\frac{L'}{C'}}$, und für die Dämpfungskonstante gilt
+\begin{equation}
+    \alpha \approx \frac{1}{2} \left( R' \sqrt{\frac{C'}{L'}} + G' \sqrt{\frac{L'}{C'}} \right)
+\end{equation}
+sowie $\beta \approx \omega \sqrt{L' C'}$~\cite[S.~G41]{huette}. Daraus folgt für die Ausbreitungsgeschwindigkeit im Kabel $v = \frac{1}{\sqrt{L' C'}}$, was aufgrund des Dielektrikums zwischen Innen- und Außenleiter gerade $v = c_0 / \sqrt{\varepsilon_r}$ entspricht und damit kleiner ist als die Vakuumlichtgeschwindigkeit $c_0$~\cite[S.~212]{demtroeder}. 
+Bei hohen Frequenzen tritt zudem der Skin-Effekt auf. Elektromagnetische Felder dringen nur noch bis zu einer frequenzabhängigen Eindringtiefe $d = \sqrt{\frac{2}{\omega \mu \kappa}}$ in den metallischen Leiter ein. Dadurch fließt der Strom nur noch am Rand des Leiters, was den effektiven Leiterquerschnitt verkleinert und dazu führt, dass der Widerstandsbelag $R'$ und damit auch die Dämpfung $\alpha$ mit steigender Frequenz zunehmen~\cite[S.~G63]{huette}.
+Misst man die Zeitdifferenz $\Delta t$ zwischen einem eingespeisten Puls und seiner ersten Reflexion am offenen Kabelende, legt das Signal die doppelte Kabellänge $2l$ zurück, woraus sich die Länge des Kabels direkt berechnen lässt:
+\begin{equation}
+    l = \frac{c_0\,\Delta t}{2\sqrt{\varepsilon_r}}
+    \label{eq:herleitung_l}
+\end{equation}
 
-\section{Durchführung}
+\subsection{Reflexion von Signalen und Abschlussimpedanzen}
 
+Läuft eine elektromagnetische Welle durch ein Koaxialkabel mit dem Wellenwiderstand $Z_0$ und trifft am Ende auf eine Abschlussimpedanz $Z_L$, wird ein Teil des Signals reflektiert, sobald sich die beiden Widerstände unterscheiden~\cite[S.~G42]{huette}. Impedanz ist der komplexe Wechselstromwiderstand $Z = \frac{U}{I}$, der neben ohmschen Widerständen auch frequenzabhängige Bauteile wie Spulen und Kondensatoren umfasst, die Abschlussimpedanz $Z_L$ beschreibt entsprechend den Widerstand am Leitungsende, während die Eingangsimpedanz den am Kabelanfang wirksamen Gesamtwiderstand angibt~\cite[S.~G10, G42]{huette}. Das Verhältnis aus der Amplitude der rücklaufenden Welle zur hinlaufenden Welle beschreibt der Reflexionsfaktor $\Gamma$ am Kabelende:
+\begin{equation}
+    \Gamma = \frac{Z_L - Z_0}{Z_L + Z_0}
+\end{equation}
+~\cite[S.~G42]{huette}. Schließt man das Kabel genau mit seinem eigenen Wellenwiderstand ab $Z_L = Z_0$, wird $\Gamma = 0$ und die Welle wird vollständig absorbiert, ohne dass ein Reflex zurückläuft. An einem offenen Ende $Z_L \to \infty$ ergibt sich $\Gamma = +1$, sodass die Welle ohne Vorzeichenwechsel total reflektiert wird und sich die Spannung am Kabelende verdoppelt. Bei einem Kurzschluss $Z_L = 0$ ist dagegen $\Gamma = -1$, was bedeutet, dass die Welle mit umgekehrtem Vorzeichen und einem Phasensprung von $\pi$ reflektiert wird und sich hin- und rücklaufende Spannung auslöschen~\cite[S.~G42]{huette}.
+Schließt man das Kabel nicht nur mit einem rein ohmschen Widerstand, sondern mit frequenzabhängigen Bauteilen wie Kondensatoren ($C$) oder Spulen ($L$) ab und schickt eine steile Rechteckflanke auf die Leitung, ändert sich der Reflexionsfaktor zeitlich~\cite{tudoV52}. Ein ungeladener Kondensator wirkt im ersten Moment des Spannungssprungs wie ein Kurzschluss ($\Gamma = -1$) und verhält sich nach dem Aufladen, wenn kein Strom mehr fließt, wie ein offenes Ende ($\Gamma = +1$). Eine Spule verhält sich genau umgekehrt, sie verläuft im ersten Augenblick wegen der Selbstinduktion wie ein offenes Ende ($\Gamma = +1$) und verhält sich nach einiger Zeit wie ein Kurzschluss ($\Gamma = -1$). Der Übergang zwischen Anfangs- und Endzustand verläuft dabei exponentiell mit einer für die jeweilige Schaltung charakteristischen Zeitkonstante $\tau$. Eine Übersicht der zu erwartenden Signalverläufe am Oszilloskop für verschiedene Kombinationen aus $R$, $L$ und $C$ sowie die dazugehörigen Zeitkonstanten zeigt Abb.~\ref{fig:tabelle_abschluesse}~\cite{tudoV52}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{tabelle_anleitung.png}
+    \caption{Typische Signalverläufe, Abschlussimpedanzen und zugehörige Zeitkonstanten $\tau$ bei der Reflexion einer Rechteckflanke~\cite{tudoV52}.}
+    \label{fig:tabelle_abschluesse}
+\end{figure}
+
+\subsection{Mehrfachreflexionen und der Impulsfahrplan}
+
+Ist ein Koaxialkabel der Länge $l$ weder am Leitungsende ($z = l$) noch am Generatorausgang ($z = 0$) an seinen Wellenwiderstand $Z_0$ angepasst, bleibt es nicht bei einer Reflexion. Die am Kabelende reflektierte Welle läuft zurück, wird dort erneut reflektiert und pendelt anschließend mehrfach zwischen beiden Enden hin und her. Um den zeitlichen Verlauf der Spannung an einem beliebigen Ort $z$ entlang der Leitung übersichtlich zu verfolgen, nutzt man einen sogenannten Impulsfahrplan (siehe Abb.~\ref{fig:impulsfahrplan})~\cite{tudoV52}. In diesem Ort-Zeit-Diagramm wird der Ort $z$ waagerecht und die Zeit $t$ senkrecht aufgetragen. Startet zum Zeitpunkt $t = 0$ eine Spannungswelle mit der Amplitude $U_0$ am Kabelanfang, erreicht sie das Leitungsende nach der einfachen Laufzeit $T = \frac{l}{v}$ und wird dort mit dem Reflexionsfaktor $\Gamma_L$ reflektiert, sodass eine Welle mit der Amplitude $\Gamma_L U_0$ zurückläuft~\cite{tudoV52}. Zum Zeitpunkt $t = 2T$ trifft diese Welle wieder auf den Generator mit dem Reflexionsfaktor $\Gamma_g$ und wird erneut als Welle der Amplitude $\Gamma_g \Gamma_L U_0$ in Richtung Leitungsende geschickt, wo sie bei $t = 3T$ abermals mit $\Gamma_L$ multipliziert wird. Die zu einem bestimmten Zeitpunkt $t$ an einem Ort $z$ messbare Gesamtspannung ergibt sich dann einfach durch die Überlagerung aller Teilwellen was zu dem charakteristischen treppenförmigen Spannungsverlauf führt~\cite{tudoV52}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.55\textwidth]{impulsfahrplan_anleitung.png}
+    \caption{Impulsfahrplan zur grafischen Bestimmung von Mehrfachreflexionen entlang einer Leitung der Länge $l$ mit der einfachen Laufzeit $T$ sowie den Reflexionsfaktoren $\Gamma_g$ am Generator und $\Gamma_L$ am Leitungsende~\cite{tudoV52}.}
+    \label{fig:impulsfahrplan}
+\end{figure}
+
+Ähnliche Mehrfachreflexionen treten auch auf, wenn zwei Koaxialkabel mit unterschiedlichen Wellenwiderständen $Z_1$ und $Z_2$ direkt hintereinander geschaltet werden. Trifft eine Welle aus dem ersten Kabel auf diese Verbindungsstelle, wird ein Teil mit dem Reflexionsfaktor
+\begin{equation}
+    \Gamma_{12} = \frac{Z_2 - Z_1}{Z_2 + Z_1}
+\end{equation}
+zurückgeworfen, während der restliche Anteil mit dem Transmissionsfaktor $T_{12} = 1 + \Gamma_{12} = \frac{2 Z_2}{Z_1 + Z_2}$ in das zweite Kabel weiterläuft~\cite[S.~G42]{huette}. Läuft eine Welle umgekehrt aus dem zweiten Kabel zurück an die Stoßstelle, gelten entsprechend $\Gamma_{21} = -\Gamma_{12}$ und $T_{21} = 1 + \Gamma_{21}$. So lässt sich ein Koaxialkabel auch zur Pulsformung nutzen. Schickt man beispielsweise eine lange Rechteckflanke in eine am Ende kurzgeschlossene Leitung ($\Gamma_L = -1$), läuft nach der doppelten Laufzeit $2T$ eine invertierte Welle derselben Amplitude zum Eingang zurück und löscht dort das ursprüngliche Signal wieder aus, sodass ein kurzer Rechteckpuls mit der genau definierten Pulsbreite $2T$ entsteht.
+
+\subsection{Versuchsaufbau und Durchführung}
+
+Zu Beginn der Messung der elektrischen Leitungsgrößen wird ein Koaxialkabel (RG-58C/U) mit dem RLC-Messgerät verbunden, indem die Messleitungen über die Klemmen bzw. den Adapter an Innen- und Außenleiter des Kabels angeschlossen werden (siehe Abb.~\ref{fig:aufgabe1}). Das Gerät wird eingeschaltet und auf die jeweils zu bestimmende Größe, sprich Reihenschaltung für Widerstand $R$ und Induktivität $L$ oder Parallelschaltung für Kapazität $C$, eingestellt , während die Messfrequenz $f$ schrittweise variiert und der angezeigte Messwert jeweils abgelesen wird.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{aufgabe1.jpg}
+    \caption{Messung der elektrischen Kabelparameter mit dem RLC-Messgerät an einem angeschlossenen Koaxialkabel.}
+    \label{fig:aufgabe1}
+\end{figure}
+Zur Bestimmung der Kabellänge $l$ und der Dämpfungskonstante $\alpha$ wird ein Koaxialkabel an einem Ende offen gelassen und am anderen Ende über ein BNC-T-Stück sowohl mit dem NIM Pulser als auch mit dem Oszilloskop (hier \textit{Tektronix TDS 1012B}) verbunden. Der Generator speist kurze Rechteckpulse in die Leitung ein, während das Oszilloskop so getriggert und skaliert wird, dass sowohl der einlaufende Puls als auch der am offenen Kabelende reflektierte Puls gut erkennbar auf dem Bildschirm erscheinen. Mit den Cursorn des Oszilloskops werden die Zeitdifferenz $\Delta t$ zwischen ausgesendetem und reflektiertem Puls sowie die jeweiligen Spannungsamplituden $U_{\mathrm{ein}}$ und $U_{\mathrm{refl}}$ abgelesen, und der gesamte Messvorgang wird für 3 verschiedene Koaxialkabel wiederholt.
+Für die Untersuchung von Abschlussimpedanzen wird ein Koaxialkabel mit dem Eingang des Oszilloskops und dem Signalausgang verbunden, während am anderen Ende nacheinander verschiedene Referenzabschlüsse wie ohmsche Widerstände, Kapazitäten, Induktivitäten oder Kombinationen daraus in einer unbekannten Abschlussbox , siehe Abb.~\ref{fig:aufgabe4_kastchen} und Abb.~\ref{fig:aufgabe4} angeschlossen werden. Auf dem Oszilloskop wird jeweils der zeitliche Verlauf der Signalspannung nach einer Rechteckflanke dargestellt und gespeichert, um den Reflexionscharakter und gegebenenfalls die charakteristische Zeitkonstante $\tau$ anhand der Signalform zu bestimmen.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth]{aufgabe4_kastchen.jpg}
+    \caption{Abschlussbox mit nummerierten BNC-Anschlüssen zur Untersuchung verschiedener unbekannter Abschlussimpedanzen.}
+    \label{fig:aufgabe4_kastchen}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{aufgabe4.jpg}
+    \caption{Gesamtansicht des Messplatzes mit Oszilloskop, Funktionsgenerator, RLC-Messgerät und angeschlossener Abschlussbox.}
+    \label{fig:aufgabe4}
+\end{figure}
+
+Zur Untersuchung von Mehrfachreflexionen und Pulsformung werden zwei Koaxialkabel mit unterschiedlichen Wellenwiderständen ein $\SI{50}{\ohm}$ Kabel und ein $\SI{75}{\ohm}$ Kabel, in Reihe geschaltet und eine Rechteckspannung eingestellt. Dabei werden die entstehenden treppenförmigen Spannungsverläufe am Oszilloskop beobachtet und aufgezeichnet.
+\newpage
 
 \section{Auswertung}
 
@@ -41,9 +131,7 @@
 \subsubsection{Berechnungen für ein RG-58C/U Kabel}
 
 
-
 \subsubsection{Berechnung des zeitlichen Verlaufs der Signalspannung $U(t)$ für eine Kapazität $C$ unter Zuhilfenahme der Laplace-Transformation}
-
 
 Die Laplacetransformation einer Funktion $f(t)$ ist definiert als
 
@@ -97,7 +185,6 @@ Rücktransformation ebendieser gemäß \eqref{eq:laplace} für die Kondensatorsp
 = u_C(0)+\frac{1}{C}\int_{0}^{t} i_C(\tau)\,\mathrm{d}\tau.
 \end{equation*}
 
-
 \subsection{Messunng der Leitungskonstanten  $R$, $L$ und $C$ in Abhängigkeit von der Wechselstromfrequenz f}
 
 Die Ergebnisse der Messung des Widerstandbelags $R$, des Induktivitätsbelags $L$ und des Kapazitätsbelags $C$ bei steigender Wechselstromfrequenz $f$ des untersuchten RG-58C/U-Koaxialkabels
@@ -130,12 +217,7 @@ mithilfe des RLC-Messgeräts sind in \autoref{tab:rlc-messung} dargestellt.
 Eine halblogarithmische Darstellung der Messwerte ist für den Widerstandsbelag in \autoref{fig:R_vs_f}, für den Induktiviätsbelag in \autoref{fig:L_vs_f} und für den Kapazitätsbelag in \autoref{fig:C_vs_f}
 einzusehen. Es wird offensichtlich, dass die untersuchten Leitungskonstanten innerhalb des betrachteten Frequenzintervalls bis auf statistische Schwankungen konstant bleiben.
 
-
-
-
-
-\subsection{Bestimmung der Kabellänge $l$ und der Dämpfungskonstante $\alpha$ für verschiedene RG-58C/U-Koaxialkabel}
-
+\subsection{Bestimmung der Kabellänge und der Dämpfungskonstante}
 Zur Bestimmung der Kabellänge $l$ wird die Zeit zwischen ausgesendetem und erstem reflektierten Rechteckpuls am Kabelleerlauf $\Delta t$ oszillographisch ausgemessen
 und die Kabellänge nach \eqref{eq:herleitung_l} gemäß
 
@@ -177,7 +259,6 @@ berechnet, wobei der Fehler nach
 
 bestimmt wird.
 
-
 Die Oszilloskopbilder mit den ausgemessenen Werten für $\Delta t$ und den Spannungsamplituden $U_{ein}$ und $U_{refl}$ für die drei untersuchten Koaxialkabel 
 sind in \autoref{fig:coax1}, \autoref{fig:coax2} und \autoref{fig:coax3} zu betrachten.
 In \autoref{tab:l_alpha} sind die oszilloskopisch bestimmten Messwerte und die daraus wie beschrieben berechneten Werte für die drei untersuchten Kabel einzusehen.
@@ -185,24 +266,23 @@ In \autoref{tab:l_alpha} sind die oszilloskopisch bestimmten Messwerte und die d
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{bilder/Coax1.JPG}
-    \caption{Oszilloskopische Messung der Spannungsampituden und der Zeitdifferenz zwischen Eingangssignal und erster Reflexion für Kabel #1}
+    \caption{Oszilloskopische Messung der Spannungsampituden und der Zeitdifferenz zwischen Eingangssignal und erster Reflexion für Kabel \#1}
     \label{fig:coax1}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{bilder/Coax2.JPG}
-    \caption{Oszilloskopische Messung der Spannungsampituden und der Zeitdifferenz zwischen Eingangssignal und erster Reflexion für Kabel #2}
+    \caption{Oszilloskopische Messung der Spannungsampituden und der Zeitdifferenz zwischen Eingangssignal und erster Reflexion für Kabel \#2}
     \label{fig:coax2}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{bilder/Coax3.JPG}
-    \caption{Oszilloskopische Messung der Spannungsampituden und der Zeitdifferenz zwischen Eingangssignal und erster Reflexion für Kabel #3}
+    \caption{Oszilloskopische Messung der Spannungsampituden und der Zeitdifferenz zwischen Eingangssignal und erster Reflexion für Kabel \#3}
     \label{fig:coax3}
 \end{figure}
-
 
 \begin{table}[H]
     \centering
@@ -219,55 +299,48 @@ In \autoref{tab:l_alpha} sind die oszilloskopisch bestimmten Messwerte und die d
     \label{tab:l_alpha}
 \end{table}
 
-
 \subsection{Identifikation von Abschlusswiderständen durch die Form der Signalspannung}
 
 Im vorliegenden Versuchsteil werden die Signalspannungen von an variierten Abschlusswiderständen reflektierten Rechteckimpulsen mit 
 für die Impedanzelemente Ohm'scher Widerstand $R$, Spule mit Induktivität $L$ und Kondensator mit Kapazität $C$ und deren Kombinationen
 typischen Signalverläufen verglichen, um auf die Art des Abschlusswiderstandes zu schließen.
-Eine Übersicht über die typischen Spannungsverläufe ist in \autoref{fig:signalverl} zu sehen.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\textwidth]{bilder/vergleich.png}
-    \caption{Signalspannung U(t) und Zeitkonstanten T für verschiedene Abschlusswiderstände. \cite{tudoV52}}
-    \label{fig:signalverl}
-\end{figure}
-
-
-
-
-
-
 \newpage
 
 \section{Diskussion}
 
+Zunächst wurden die gemessenen Leitungskonstanten $R$, $L$ und $C$ des Koaxialkabels in Abhängigkeit von der Frequenz untersucht. Dabei zeigte sich, dass die Kapazität mit Werten zwischen $\SI{153.58}{\pico\farad}$ und $\SI{154.14}{\pico\farad}$ nahezu konstant blieb. Auch die Induktivität lag ab einer Frequenz von $\SI{1}{\kilo\hertz}$ mit Werten zwischen $\SI{0.45}{\micro\henry}$ und $\SI{0.51}{\micro\henry}$ weitgehend konstant. Unterhalb einer Frequenz von $\SI{400}{\hertz}$ konnte die nicht mehr bestimmt werden. Dies liegt daran, dass der induktive Blindwiderstand $X_L = 2\pi f L$ mit sinkender Frequenz immer kleiner wird. Dadurch wird der induktive Anteil gegenüber dem ohmschen Widerstand zunehmend vernachlässigbar und kann vom Messgerät nicht mehr ausreichend genau aufgelöst werden. Der Widerstand schwankte zwischen $\SI{0.1360}{\ohm}$ und $\SI{0.1822}{\ohm}$, ohne einen eindeutigen Frequenztrend zu zeigen. Insgesamt stimmen die annähernd konstanten Werte für $L$ und $C$ gut mit dem theoretisch erwarteten Verhalten einer verlustarmen Leitung überein. Der bei hohen Frequenzen erwartete Anstieg des Widerstands durch den Skin-Effekt lässt sich anhand der Messwerte nicht eindeutig erkennen.
 
+Im nächsten Versuchsteil wurden die Kabellängen und Dämpfungskonstanten der drei untersuchten Koaxialkabel bestimmt. Die experimentellen Kabellängen werden dazu über die relative Abweichung
+\begin{equation}
+    \delta_l = \frac{l_{\text{exp}} - l_{\text{theo}}}{l_{\text{theo}}} \cdot 100\,\%
+\end{equation}
+mit den vorgegebenen Kabellängen verglichen. Für das kurze, mittlere und lange Kabel wurden theoretische Längen von $\SI{0.53}{\meter}$, $\SI{1.50}{\meter}$ und $\SI{10}{\meter}$ angenommen.
+Für das erste Kabel ergab sich experimentell eine Länge von $l_1 = \SI{1.60 \pm 0.20}{\meter}$ gegenüber der theoretischen Länge von $\SI{0.53}{\meter}$. Daraus folgt eine relative Abweichung von etwa $\SI{202}{\percent}$. Beim zweiten Kabel wurde eine Länge von $l_2 = \SI{3.20 \pm 0.20}{\meter}$ bestimmt. Verglichen mit dem theoretischen Wert von $\SI{1.50}{\meter}$ ergibt sich eine Abweichung von etwa $\SI{113}{\percent}$. Für das dritte Kabel ergab sich mit $l_3 = \SI{11.8 \pm 0.2}{\meter}$ gegenüber $\SI{10}{\meter}$ eine deutlich kleinere Abweichung von $\SI{18}{\percent}$. Besonders die ersten beiden Messwerte weichen somit deutlich von den erwarteten Kabellängen ab. Da die Abweichungen wesentlich größer als die angegebenen Messunsicherheiten sind, lassen sie sich nicht allein durch statistische Messfehler erklären. Als mögliche Ursachen kommen hier zusätzliche Laufzeiten durch Verbindungskabel und Adapter oder eine fehlerhafte Zuordnung der Kabel in Betracht.
+
+Für die Dämpfungskonstanten ergaben sich Werte von
+\[
+    \alpha_1 = \SI{0.293 \pm 0.0512}{\per\meter},
+    \qquad
+    \alpha_2 = \SI{0.0945 \pm 0.0142}{\per\meter}
+\]
+und
+\[
+    \alpha_3 = \SI{0.0640 \pm 0.00875}{\per\meter}.
+\]
+Zu sehen ist, dass die Dämpfungskonstante mit zunehmender Kabellänge abnimmt. Dies kann auf unterschiedliche Kabelparameter oder die Messbedingungen zurückzuführen sein. Einen Einfluss haben insbesondere die Ablesung der Pulsamplituden am Oszilloskop sowie mögliche Verluste an den Steckverbindungen. Zusätzlich spielt das breite Frequenzspektrum der Rechteckpulse eine Rolle, da die Dämpfung frequenzabhängig ist.
+Insgesamt waren die reflektierten Spannungsamplituden bei allen drei Kabeln kleiner als die ursprünglich eingespeisten Amplituden. Dies entspricht der theoretischen Erwartung, da das Signal beim Hin- und Rücklauf durch das Kabel gedämpft wird. Besonders beim dritten Kabel fiel die reflektierte Amplitude mit $\SI{200}{\milli\volt}$ gegenüber einer Eingangsamplitude von $\SI{904}{\milli\volt}$ deutlich kleiner aus. 
+Bei der Untersuchung der Mehrfachreflexionen ist im Oszilloskopbild der charakteristische treppenförmige Spannungsverlauf zu erkennen. Dieser entsteht durch die wiederholten Reflexionen an den Übergängen zwischen den beiden Kabeln mit unterschiedlichen Wellenwiderständen. Dabei wird jeweils ein Teil des Signals reflektiert und der restliche Anteil weitergeleitet. Das beobachtete Verhalten stimmt somit qualitativ mit den theoretischen Erwartungen überein.
+Abschließend lässt sich sagen, dass die grundlegenden Eigenschaften von Koaxialkabeln und die Dämpfung von Spannungspulsen experimentell gezeigt werden konnten. 
 \newpage
 
 \begin{thebibliography}{9}
-
     \bibitem{tudoV52}
     TU Dortmund, Fakultät Physik, \emph{Versuchsanleitung Versuch M52: Signale auf Leitungen}, 2026.
-
-
-
-
+    \bibitem{demtroeder}
+    W.~Demtröder: \emph{Experimentalphysik 2: Elektrizität und Optik}. Springer, Berlin, Heidelberg.
+    \bibitem{huette}
+    H.~Clausert, K.~Hoffmann, W.~Mathis, G.~Wiesemann, H.~Zürneck: \emph{Elektrotechnik}. In: \emph{HÜTTE -- Das Ingenieurwissen}, 33.~Auflage, Springer, Berlin, Heidelberg, 2008.
 \end{thebibliography}
-
-
-\newpage
-
-\section{Anhang}
-
-
-
-
-
-
-
-
 \end{document}
 
 
