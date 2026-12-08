@@ -1,0 +1,273 @@
+\input{header.tex} 
+
+\begin{document}
+
+\subject{V52}
+\title{Signale auf Leitern} \date{Durchführung: 25.11.2026 \\ Abgabe: 09.12.2026 }
+
+\maketitle
+\thispagestyle{empty}
+
+\clearpage
+
+\pagenumbering{Roman}
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+
+\section{Zielsetzung}
+
+
+
+
+
+
+
+\section{Theorie}
+
+\section{Versuchsaufbau}
+
+
+
+\section{Durchführung}
+
+
+\section{Auswertung}
+
+\subsection{Vorbereitungsaufgaben}
+
+
+\subsubsection{Berechnungen für ein RG-58C/U Kabel}
+
+
+
+\subsubsection{Berechnung des zeitlichen Verlaufs der Signalspannung $U(t)$ für eine Kapazität $C$ unter Zuhilfenahme der Laplace-Transformation}
+
+
+Die Laplacetransformation einer Funktion $f(t)$ ist definiert als
+
+\begin{equation*}
+\mathcal{L}\{f(t)\}(s)
+= F(s)
+= \int_{0}^{\infty} f(t)\,e^{-st}\,\mathrm{d}t,
+\end{equation*}
+
+ihre hier verwendeten Eigenschaften sind 
+\begin{equation}
+\begin{aligned}
+f(t) &\longleftrightarrow F(s) \\
+f'(t) &\longleftrightarrow sF(s)-f(0) \\
+\int_{0}^{t} f(\tau)\,\mathrm{d}\tau
+&\longleftrightarrow \frac{F(s)}{s} \\
+1 &\longleftrightarrow \frac{1}{s}
+\end{aligned}
+\label{eq:laplace}
+\end{equation}
+
+bei der Transformation von Zeit- in den Laplacebereich.\\
+
+Für einen Kondensator in Reihenschaltung gilt für den Strom $i(t)$ die Differentialgleichung 
+
+\begin{equation*}
+i_C(t) = C \,\frac{\mathrm{d}}{\mathrm{d}t}u_C(t),
+\end{equation*}
+
+wobei $C$ die Kapazität des Kondensators und $u_C(t)$ die Spannung am Kondensator bezeichnen.\\
+
+Laplacetransformation des Stromes liefert
+
+\begin{equation*}
+\mathcal{L}\{i_C(t)\}
+= I_C(s)
+= C\left(sU_C(s)-u_C(0)\right)
+\end{equation*}
+
+umgestellt gilt für die Kondensatorspannung im Laplacebereich 
+
+\begin{equation*}
+U_C(s)=\frac{1}{s}\left(\frac{I_C(s)}{C}+u_C(0)\right).
+\end{equation*}
+
+Rücktransformation ebendieser gemäß \eqref{eq:laplace} für die Kondensatorspannung im Zeitbereich liefert
+
+\begin{equation*}
+\mathcal{L}^{-1}\{U_C(s)\}
+= u_C(t)
+= u_C(0)+\frac{1}{C}\int_{0}^{t} i_C(\tau)\,\mathrm{d}\tau.
+\end{equation*}
+
+
+\subsection{Messunng der Leitungskonstanten  $R$, $L$ und $C$ in Abhängigkeit von der Wechselstromfrequenz f}
+
+Die Ergebnisse der Messung des Widerstandbelags $R$, des Induktivitätsbelags $L$ und des Kapazitätsbelags $C$ bei steigender Wechselstromfrequenz $f$ des untersuchten RG-58C/U-Koaxialkabels
+mithilfe des RLC-Messgeräts sind in \autoref{tab:rlc-messung} dargestellt.
+
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{rrrr}
+        \toprule
+        $f$ / Hz & $R$ / $\Omega$ & $L$ / $\mu\mathrm{H}$ & $C$ / $pF$ \\
+        \midrule
+        60     & 0.1505 & --   & -- \\
+        400    & 0.1361 & 0.20 & 153.66 \\
+        500    & 0.1360 & 0.30 & 153.68 \\
+        600    & 0.1692 & 0.40 & 153.66 \\
+        700    & 0.1733 & 0.40 & 153.67 \\
+        800    & 0.1730 & 0.40 & 153.67 \\
+        900    & 0.1623 & 0.50 & 153.65 \\
+        1000   & 0.1513 & 0.50 & 154.14 \\
+        10000  & 0.1454 & 0.51 & 154.07 \\
+        20000  & 0.1607 & 0.48 & 153.58 \\
+        100000 & 0.1822 & 0.45 & 153.97 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Messwerte des LRC-Messgeräts: Widerstandsbelag $R$, Induktivitätsbelag $L$ und Kapazitätsbelag $C$ des Koaxialkabels in Abhängigkeit von der Wechselstromfrequenz $f$.}
+    \label{tab:rlc-messung}
+\end{table}
+
+Eine halblogarithmische Darstellung der Messwerte ist für den Widerstandsbelag in \autoref{fig:R_vs_f}, für den Induktiviätsbelag in \autoref{fig:L_vs_f} und für den Kapazitätsbelag in \autoref{fig:C_vs_f}
+einzusehen. Es wird offensichtlich, dass die untersuchten Leitungskonstanten innerhalb des betrachteten Frequenzintervalls bis auf statistische Schwankungen konstant bleiben.
+
+
+
+
+
+\subsection{Bestimmung der Kabellänge $l$ und der Dämpfungskonstante $\alpha$ für verschiedene RG-58C/U-Koaxialkabel}
+
+Zur Bestimmung der Kabellänge $l$ wird die Zeit zwischen ausgesendetem und erstem reflektierten Rechteckpuls am Kabelleerlauf $\Delta t$ oszillographisch ausgemessen
+und die Kabellänge nach \eqref{eq:herleitung_l} gemäß
+
+\begin{equation*}
+l = \frac{c\,\Delta t}{2\sqrt{\varepsilon_r}}
+\end{equation*}
+
+bestimmt, wobei die relative Dielektrizitätskonstante $\varepsilon_{r} =  2.25$ \cite{tudoV52} für das Koaxialkabel verwendet wird.\\
+Nach Gauß'scher Fehlerfortpflanzung ergibt sich der Fehler nach 
+
+\begin{equation*}
+\sigma_l = \frac{c}{2\sqrt{\varepsilon_r}}\,\delta_{\Delta t}.
+\end{equation*}
+
+Die Dämpfungskonstante $\alpha$ wird über das Spannungsamplitudenverhältnis zwischen ausgesendetem Rechteckimpuls $U_{ein}$ und erstem reflektierten Rechteckpuls $U_{refl}$
+mit der zuvor berechneten Kabellänge $l$ nach
+
+\begin{equation*}
+\alpha = \ln\left(\frac{U_{\mathrm{ein}}}{U_{\mathrm{refl}}}\right)\frac{1}{2l}
+\end{equation*}
+
+berechnet, wobei der Fehler nach
+
+\begin{equation*}
+\sigma_{\alpha}
+=
+\frac{1}{2l}
+\sqrt{
+\left(\frac{\delta U_{\mathrm{ein}}}{U_{\mathrm{ein}}}\right)^2
++
+\left(\frac{\delta U_{\mathrm{refl}}}{U_{\mathrm{refl}}}\right)^2
++
+\left[
+\ln\!\left(\frac{U_{\mathrm{ein}}}{U_{\mathrm{refl}}}\right)
+\frac{\delta l}{l}
+\right]^2
+}
+\end{equation*}
+
+bestimmt wird.
+
+
+Die Oszilloskopbilder mit den ausgemessenen Werten für $\Delta t$ und den Spannungsamplituden $U_{ein}$ und $U_{refl}$ für die drei untersuchten Koaxialkabel 
+sind in \autoref{fig:coax1}, \autoref{fig:coax2} und \autoref{fig:coax3} zu betrachten.
+In \autoref{tab:l_alpha} sind die oszilloskopisch bestimmten Messwerte und die daraus wie beschrieben berechneten Werte für die drei untersuchten Kabel einzusehen.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{bilder/Coax1.JPG}
+    \caption{Oszilloskopische Messung der Spannungsampituden und der Zeitdifferenz zwischen Eingangssignal und erster Reflexion für Kabel #1}
+    \label{fig:coax1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{bilder/Coax2.JPG}
+    \caption{Oszilloskopische Messung der Spannungsampituden und der Zeitdifferenz zwischen Eingangssignal und erster Reflexion für Kabel #2}
+    \label{fig:coax2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{bilder/Coax3.JPG}
+    \caption{Oszilloskopische Messung der Spannungsampituden und der Zeitdifferenz zwischen Eingangssignal und erster Reflexion für Kabel #3}
+    \label{fig:coax3}
+\end{figure}
+
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{cccccc}
+        \toprule
+        \# & $\Delta t$ / ns & $U_{\mathrm{ein}}$ / mV & $U_{\mathrm{refl}}$ / mV & $l$ / m & $\alpha$ / $\mathrm{m}^{-1}$ \\
+        \midrule
+1 & $16 \pm 2$ & $960 \pm 40$ & $376 \pm 40$ & $1.60\cdot 10^{0} \pm 2.00\cdot 10^{-1}$ & $2.93\cdot 10^{-1} \pm 5.12\cdot 10^{-2}$ \\
+2 & $32 \pm 2$ & $1010 \pm 40$ & $552 \pm 40$ & $3.20\cdot 10^{0} \pm 2.00\cdot 10^{-1}$ & $9.45\cdot 10^{-2} \pm 1.42\cdot 10^{-2}$ \\
+3 & $118 \pm 2$ & $904 \pm 40$ & $200 \pm 40$ & $1.18\cdot 10^{1} \pm 2.00\cdot 10^{-1}$ & $6.40\cdot 10^{-2} \pm 8.75\cdot 10^{-3}$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Gemessene Zeitdifferenzen zwischen den Impulsen und Spannungsimpulshöhen, sowie berechnete Leitungslängen Dämpfungskonstanten.}
+    \label{tab:l_alpha}
+\end{table}
+
+
+\subsection{Identifikation von Abschlusswiderständen durch die Form der Signalspannung}
+
+Im vorliegenden Versuchsteil werden die Signalspannungen von an variierten Abschlusswiderständen reflektierten Rechteckimpulsen mit 
+für die Impedanzelemente Ohm'scher Widerstand $R$, Spule mit Induktivität $L$ und Kondensator mit Kapazität $C$ und deren Kombinationen
+typischen Signalverläufen verglichen, um auf die Art des Abschlusswiderstandes zu schließen.
+Eine Übersicht über die typischen Spannungsverläufe ist in \autoref{fig:signalverl} zu sehen.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{bilder/vergleich.png}
+    \caption{Signalspannung U(t) und Zeitkonstanten T für verschiedene Abschlusswiderstände. \cite{tudoV52}}
+    \label{fig:signalverl}
+\end{figure}
+
+
+
+
+
+
+\newpage
+
+\section{Diskussion}
+
+
+\newpage
+
+\begin{thebibliography}{9}
+
+    \bibitem{tudoV52}
+    TU Dortmund, Fakultät Physik, \emph{Versuchsanleitung Versuch M52: Signale auf Leitungen}, 2026.
+
+
+
+
+\end{thebibliography}
+
+
+\newpage
+
+\section{Anhang}
+
+
+
+
+
+
+
+
+\end{document}
+
+
