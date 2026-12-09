@@ -1,0 +1,105 @@
+\input{header.tex}
+
+\begin{document}
+
+\subject{V44}
+\title{Röntgenreflektometrie}
+\date{Durchführung: 10.12.2026 \\ Abgabe: 23.12.2026 }
+
+\maketitle
+\thispagestyle{empty}
+
+\clearpage
+
+\pagenumbering{Roman}
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+
+\section{Zielsetzung}
+Ziel dieses Versuchs ist die zerstörungsfreie Untersuchung einer dünnen Polystyrolschicht (PS) auf einem Siliziumwafer (Si) mittels Röntgenreflektometrie (XRR). Aus der unter streifendem Einfall gemessenen Reflektivität sollen die Schichtdicke $d$, die Dispersion $\delta$ (und damit die Elektronendichte) sowie die Grenzflächenrauigkeit $\sigma$ der Polystyrolschicht und des Siliziumsubstrats bestimmt werden.
+
+\section{Theorie}
+
+\subsection{Erzeugung von Röntgenstrahlung und Göbelspiegel}
+\subsection{Röntgenstrahlung an einer Grenzfläche}
+\subsection{Multischichtsysteme, Kiessig-Oszillationen und Parratt-Algorithmus}
+\subsection{Korrektur durch den Geometriefaktor}
+
+\section{Versuchsaufbau und Durchführung}
+
+\subsection{Justage des Diffraktometers}
+
+\begin{table}[h]
+    \centering
+    \caption{Verwendete Parameter der Justagescans am D8-Labordiffraktometer.}
+    \label{tab:justage}
+    \begin{tabular}{lccc}
+        \toprule
+        Scantyp & Messbereich & Schrittweite & Messdauer / Punkt \\
+        \midrule
+        Detektorscan & $-0{,}5^\circ$ bis $0{,}5^\circ$ & $0{,}02^\circ$ & $1\,\text{s}$ \\
+        1. Z-Scan & $-1\,\text{mm}$ bis $1\,\text{mm}$ & $0{,}04\,\text{mm}$ & $1\,\text{s}$ \\
+        X-Scan & $-20\,\text{mm}$ bis $20\,\text{mm}$ & $1\,\text{mm}$ & $1\,\text{s}$ \\
+        1. Rockingscan ($2\Theta = 0^\circ$) & $-1^\circ$ bis $1^\circ$ & $0{,}04^\circ$ & $1\,\text{s}$ \\
+        2. Z-Scan & $-0{,}5\,\text{mm}$ bis $0{,}5\,\text{mm}$ & $0{,}02\,\text{mm}$ & $1\,\text{s}$ \\
+        2. Rockingscan ($2\Theta = 0{,}3^\circ$) & $0^\circ$ bis $0{,}3^\circ$ & $0{,}005^\circ$ & $1\,\text{s}$ \\
+        3. Z-Scan ($2\Theta = 0{,}3^\circ$) & $-0{,}5\,\text{mm}$ bis $0{,}5\,\text{mm}$ & $0{,}02\,\text{mm}$ & $1\,\text{s}$ \\
+        3. Rockingscan ($2\Theta = 0{,}5^\circ$) & $0{,}15^\circ$ bis $0{,}35^\circ$ & $0{,}005^\circ$ & $1\,\text{s}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Messung des Polystyrolfilms}
+
+\newpage
+
+\section{Auswertung}
+
+\subsection{Detektorscan} %(Aufgabe a)
+
+\subsection{Z-Scan, Rockingscan und Geometriefaktor} %(Aufgabe c)
+
+\subsection{Reflektivitätsscan, diffuser Untergrund und Geometriekorrektur} %(Aufgaben b \& c)
+
+\subsection{Abschätzung der Schichtdicke über Kiessig-Oszillationen} %(Aufgabe d)
+
+\subsection{Literaturwerte der Dispersion und kritische Winkel} %(Aufgaben e \& f)
+
+\subsection{Bestimmung des Dispersionsprofils mit dem Parratt-Algorithmus} %(Aufgaben g, h \& i)
+
+\begin{table}[h]
+    \centering
+    \caption{Zusammenfassung der ermittelten Parameter aus dem Parratt-Algorithmus im Vergleich zu Literaturwerten bzw. der Kiessig-Abschätzung.}
+    \label{tab:ergebnisse}
+    \begin{tabular}{lccc}
+        \toprule
+        Parameter & Messwert (Parratt) & Literatur / Kiessig & Rel. Abweichung \\
+        \midrule
+        Schichtdicke $d_{\text{PS}}$ & & & \\
+        Dispersion $\delta_{\text{PS}}$ & & & \\
+        Dispersion $\delta_{\text{Si}}$ & & & \\
+        Krit. Winkel $\alpha_{c,\text{PS}}$ & & & \\
+        Krit. Winkel $\alpha_{c,\text{Si}}$ & & & \\
+        Rauigkeit $\sigma_{\text{Luft/PS}}$ & & -- & -- \\
+        Rauigkeit $\sigma_{\text{PS/Si}}$ & & -- & -- \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Diskussion}
+
+\newpage
+
+\section{Literatur}
+\begin{thebibliography}{9}
+    \bibitem{anleitungV44}
+    TU Dortmund, Fakultät Physik: \emph{Versuchsanleitung V44 -- Röntgenreflektometrie}.
+\end{thebibliography}
+
+\newpage
+
+\section{Anhang: Programmcode und Originaldaten}
+
+\end{document}
