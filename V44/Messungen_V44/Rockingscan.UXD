@@ -1,0 +1,107 @@
+; C:\DIFFDAT1\krueger_V44\Rockingscan.raw(Diffrac Plus V1.01 file) converted by XCH V1.0
+_FILEVERSION=2
+_SITE='Deutschland'
+_USER='Administrator'
+_GONIOMETER_CODE=4885
+; D8 Theta/Theta; Special
+_SAMPLE_CHANGER_CODE=0
+_ATTACHMENTS_CODE=0
+_GONIOMETER_RADIUS=350.000000
+_FIXED_DIVSLIT=0.600000
+_FIXED_SAMPLESLIT=0.000000
+_FIXED_DETSLIT=11.660000
+_MONOCHROMATOR=0
+; None
+_THIN_FILM='N'
+_BETA_FILTER='Y'
+_FIXED_ANTISLIT=8.340000
+_ANALYZER_CODE=0
+; None
+_DATEMEASURED='09-Dec-2026 09:48:31'
+_WL_UNIT='A'
+_WL1=1.540600
+_WL2=1.544390
+_WL3=1.392220
+_WLRATIO=0.500000
+_ANODE='Cu'
+; (Data for Range number 1)
+_DRIVE='THETA'
+_STEPTIME=1.000000
+_STEPSIZE=0.040000
+_STEPMODE='S'
+_START=-1.000000
+_THETA=-1.000000
+_2THETA=0.000000
+_KHI=0.000000
+_PHI=92.459999
+_X=-2.005000
+_Y=0.000000
+_Z=0.304000
+_DIVERGENCE=0.000000
+_ANTISCATTER=0.000000
+_DETECTOR=5
+_DETECTORSLIT='unkn'
+_AUX1=0.000000
+_AUX2=0.000000
+_AUX3=0.000000
+_TIMESTARTED=6.000000
+_TEMP_RATE=-1.000000
+_TEMP_DELAY=-1.000000
+_KV=35
+_MA=35
+_RANGE_WL=1.540600
+_3DPLANE=0
+_GONIOMETER=0.000000
+_PSDCHANNEL0=0
+_2THETACOUNTS
+  -1.0000         5
+  -0.9600         2
+  -0.9200         5
+  -0.8800         5
+  -0.8400         3
+  -0.8000         8
+  -0.7600        15
+  -0.7200        17
+  -0.6800        16
+  -0.6400        19
+  -0.6000        23
+  -0.5600        43
+  -0.5200        60
+  -0.4800       674
+  -0.4400      3292
+  -0.4000     10465
+  -0.3600     19777
+  -0.3200     31998
+  -0.2800     43743
+  -0.2400     55984
+  -0.2000     67821
+  -0.1600     79147
+  -0.1200     89928
+  -0.0800    101330
+  -0.0400    111469
+   0.0000    119143
+   0.0400    106731
+   0.0800     93693
+   0.1200     80252
+   0.1600     66116
+   0.2000     52565
+   0.2400     38422
+   0.2800     23968
+   0.3200     11641
+   0.3600      3749
+   0.4000       319
+   0.4400        56
+   0.4800        37
+   0.5200        22
+   0.5600        12
+   0.6000        16
+   0.6400        14
+   0.6800         7
+   0.7200         6
+   0.7600         3
+   0.8000         0
+   0.8400         3
+   0.8800         4
+   0.9200         3
+   0.9600         2
+   1.0000         0

@@ -2,12 +2,12 @@ import numpy as np # type: ignore
 import matplotlib.pyplot as plt # type: ignore
 from scipy.special import erf # type: ignore
 
-# Fit-Parameter aus Aufgabe g) hier eintragen
-delta_ps = 3.5e-6
-delta_si = 7.6e-6
-sigma_ps = 0.6e-9   # [m]
-sigma_si = 0.5e-9   # [m]
-d_ps = 86.0e-9      # [m]
+# Fit-Parameter aus Aufgabe g)
+delta_ps = 3.309e-6
+delta_si = 8.538e-6
+sigma_ps = 1.809e-9   # [m]
+sigma_si = 0.343e-9   # [m]
+d_ps = 57.89e-9       # [m]
 
 lam = 1.5406e-10
 beta_ps = 5.0e-9
@@ -42,7 +42,6 @@ alpha = np.linspace(0.05, 2.0, 800)
 base = [delta_ps, delta_si, sigma_ps, sigma_si, d_ps]
 R_base = parratt(alpha, *base)
 
-# 1. Sensitivität (+10 % Änderung jedes Parameters)
 namen = ["delta_PS", "delta_Si", "sigma_PS", "sigma_Si", "d_PS"]
 for i, name in enumerate(namen):
     p = list(base)
@@ -50,36 +49,32 @@ for i, name in enumerate(namen):
     diff = np.log10(np.maximum(parratt(alpha, *p), 1e-15)) - np.log10(np.maximum(R_base, 1e-15))
     print(f"{name:10s}: RMS Delta(log10 R) = {np.sqrt(np.mean(diff**2)):.4f}")
 
-# 2. Plot 1: 2x2-Sensitivitätsplot
 fig, axes = plt.subplots(2, 2, figsize=(10, 7), sharex=True, sharey=True)
 
-# Schichtdicke d_PS
 axes[0, 0].semilogy(alpha, parratt(alpha, delta_ps, delta_si, sigma_ps, sigma_si, 0.85 * d_ps), color="gray", label=r"$0.85\,d$")
 axes[0, 0].semilogy(alpha, R_base, color="blue", label=r"$1.0\,d$ (Fit)")
 axes[0, 0].semilogy(alpha, parratt(alpha, delta_ps, delta_si, sigma_ps, sigma_si, 1.15 * d_ps), color="crimson", label=r"$1.15\,d$")
 axes[0, 0].set_title(r"Schichtdicke $d_{\mathrm{PS}}$")
 
-# Dispersion delta_PS
 axes[0, 1].semilogy(alpha, parratt(alpha, 0.6 * delta_ps, delta_si, sigma_ps, sigma_si, d_ps), color="gray", label=r"$0.6\,\delta_{\mathrm{PS}}$")
 axes[0, 1].semilogy(alpha, R_base, color="blue", label=r"$1.0\,\delta_{\mathrm{PS}}$ (Fit)")
 axes[0, 1].semilogy(alpha, parratt(alpha, 1.4 * delta_ps, delta_si, sigma_ps, sigma_si, d_ps), color="crimson", label=r"$1.4\,\delta_{\mathrm{PS}}$")
 axes[0, 1].set_title(r"Dispersion $\delta_{\mathrm{PS}}$")
 
-# Rauigkeit Luft/PS
 axes[1, 0].semilogy(alpha, parratt(alpha, delta_ps, delta_si, 0.0, sigma_si, d_ps), color="gray", label="0 nm")
 axes[1, 0].semilogy(alpha, R_base, color="blue", label=r"$1.0\,\sigma_{\mathrm{PS}}$ (Fit)")
 axes[1, 0].semilogy(alpha, parratt(alpha, delta_ps, delta_si, 2.5 * sigma_ps, sigma_si, d_ps), color="crimson", label=r"$2.5\,\sigma_{\mathrm{PS}}$")
 axes[1, 0].set_title(r"Rauigkeit Luft/PS $\sigma_{\mathrm{PS}}$")
 
-# Rauigkeit PS/Si
 axes[1, 1].semilogy(alpha, parratt(alpha, delta_ps, delta_si, sigma_ps, 0.0, d_ps), color="gray", label="0 nm")
 axes[1, 1].semilogy(alpha, R_base, color="blue", label=r"$1.0\,\sigma_{\mathrm{Si}}$ (Fit)")
 axes[1, 1].semilogy(alpha, parratt(alpha, delta_ps, delta_si, sigma_ps, 2.5 * sigma_si, d_ps), color="crimson", label=r"$2.5\,\sigma_{\mathrm{Si}}$")
 axes[1, 1].set_title(r"Rauigkeit PS/Si $\sigma_{\mathrm{Si}}$")
 
 for ax in axes.flat:
+    ax.set_xlim(0.05, 2.0)
     ax.set_ylim(1e-8, 2)
-    ax.grid()
+    ax.grid(True, linestyle="--", alpha=0.35, linewidth=0.6)
     ax.legend(fontsize=8)
 
 axes[1, 0].set_xlabel(r"$\alpha_i$ / $^\circ$")
@@ -89,11 +84,10 @@ axes[1, 0].set_ylabel(r"$R$")
 plt.tight_layout()
 plt.savefig("plots/parratt_sensitivitaet.pdf")
 
-# 3. Plot 2: Dispersionsprofil delta(z)
 d_nm = d_ps * 1e9
 s1_nm = sigma_ps * 1e9
 s2_nm = sigma_si * 1e9
-z = np.linspace(-10, d_nm + 20, 1000)
+z = np.linspace(-25, d_nm + 20, 1000)
 
 plt.figure()
 plt.plot(z, profil(z, delta_ps, delta_si, 0, 0, d_nm) * 1e6, "--", color="gray", label="Ideal glatt")
@@ -101,7 +95,7 @@ plt.plot(z, profil(z, delta_ps, delta_si, s1_nm, s2_nm, d_nm) * 1e6, "-", color=
 plt.plot(z, profil(z, delta_ps, delta_si, 4 * s1_nm, 4 * s2_nm, d_nm) * 1e6, ":", color="crimson", label="Erhöhte Rauigkeit")
 plt.xlabel(r"$z$ / nm")
 plt.ylabel(r"$\delta(z)$ / $10^{-6}$")
-plt.grid()
+plt.grid(True, linestyle="--", alpha=0.35, linewidth=0.6)
 plt.legend()
 plt.tight_layout()
 plt.savefig("plots/dispersionsprofil.pdf")

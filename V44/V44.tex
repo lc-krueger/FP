@@ -57,49 +57,263 @@ Ziel dieses Versuchs ist die zerstörungsfreie Untersuchung einer dünnen Polyst
 
 \section{Auswertung}
 
-\subsection{Detektorscan} %(Aufgabe a)
+In der Auswertung wollen wir die Schichtdicke, Dispersion und Rauigkeit der Polystyrolschicht bestimmen. Die Messdaten wurden am D8-Labordiffraktometer mit einer Kupferanode $\lambda = 0{,}15406\,\mathrm{nm}$ für $\mathrm{Cu}$-$K_\alpha$-Strahlung aufgenommen. Zum Erstellen der Diagramme werden die Python Bibliotheken \texttt{NumPy}, \texttt{SciPy} und \texttt{Matplotlib} benutzt. 
 
-\subsection{Z-Scan, Rockingscan und Geometriefaktor} %(Aufgabe c)
+\subsection{Detektorscan}
+Zuerst wollen wir die maximale Intensität $I_{\max}$ und die Halbwertsbreite (FWHM) des Primärstrahls bestimmen. Dazu werten wir den Detektorscan aus ohne Probe im Strahl. Weil wir pro Messpunkt genau $\Delta t = 1\,\mathrm{s}$ messen, entsprechen die gezählten Ereignisse direkt der Zählrate in $\mathrm{s}^{-1}$.
 
-\subsection{Reflektivitätsscan, diffuser Untergrund und Geometriekorrektur} %(Aufgaben b \& c)
+Für die Auswertung passen wir eine Gaußfunktion mit konstantem Untergrund $b$ an die Messdaten an. Dazu verwenden wir die Formel:
+\begin{equation}
+    I(\alpha) = A \cdot \exp\!\left(-\frac{1}{2}\left(\frac{\alpha - \mu}{\sigma}\right)^2\right) + b \,.
+\end{equation}
+Hierbei beschreibt $A$ die Amplitude, $\mu$ die Lage des Maximums und $\sigma$ die Standardabweichung. Die Unsicherheiten der Fit-Parameter ergeben sich aus der Hauptdiagonale der Kovarianzmatrix. Für die maximale Intensität sowie die Halbwertsbreite gilt:
+\begin{alignat}{4}
+    &I_{\max}      &&= A + b \,,                  &\qquad &\Delta I_{\max}      &&= \sqrt{(\Delta A)^2 + (\Delta b)^2} \,, \\
+    &\mathrm{FWHM} &&= 2\sqrt{2\ln 2}\,\sigma \, &\qquad &\Delta\mathrm{FWHM}  &&= 2\sqrt{2\ln 2}\,\Delta\sigma \,.
+\end{alignat}
 
-\subsection{Abschätzung der Schichtdicke über Kiessig-Oszillationen} %(Aufgabe d)
+Die Anpassung liefert uns die Parameter
+\begin{align*}
+    A &= (2{,}818 \pm 0{,}042) \cdot 10^5\,\mathrm{s}^{-1} \,, & \mu &= (-0{,}00070 \pm 0{,}00066)^\circ \,, \\
+    \sigma &= (0{,}0390 \pm 0{,}0007)^\circ \,, & b &= (2{,}80 \pm 0{,}99) \cdot 10^3\,\mathrm{s}^{-1} \,.
+\end{align*}
+Damit ergibt sich für die maximale Intensität und die Halbwertsbreite des Primärstrahls
+\begin{alignat*}{2}
+    &I_{\max}      &&= (2{,}846 \pm 0{,}043) \cdot 10^5\,\mathrm{s}^{-1} \,, \\
+    &\mathrm{FWHM} &&= (0{,}0918 \pm 0{,}0016)^\circ \,.
+\end{alignat*}
+In Abbildung~\ref{fig:detektorscan} sind die Messdaten zusammen mit dem Gauß-Fit und der Halbwertsbreite dargestellt. Das Maximum liegt mit $\mu \approx 0^\circ$ innerhalb der Unsicherheit genau bei Null, was zeigt, dass die Nullpunktjustage des Detektors gut funktioniert hat. 
 
-\subsection{Literaturwerte der Dispersion und kritische Winkel} %(Aufgaben e \& f)
-
-\subsection{Bestimmung des Dispersionsprofils mit dem Parratt-Algorithmus} %(Aufgaben g, h \& i)
-
-\begin{table}[h]
+\begin{figure}[htbp]
     \centering
-    \caption{Zusammenfassung der ermittelten Parameter aus dem Parratt-Algorithmus im Vergleich zu Literaturwerten bzw. der Kiessig-Abschätzung.}
-    \label{tab:ergebnisse}
-    \begin{tabular}{lccc}
-        \toprule
-        Parameter & Messwert (Parratt) & Literatur / Kiessig & Rel. Abweichung \\
-        \midrule
-        Schichtdicke $d_{\text{PS}}$ & & & \\
-        Dispersion $\delta_{\text{PS}}$ & & & \\
-        Dispersion $\delta_{\text{Si}}$ & & & \\
-        Krit. Winkel $\alpha_{c,\text{PS}}$ & & & \\
-        Krit. Winkel $\alpha_{c,\text{Si}}$ & & & \\
-        Rauigkeit $\sigma_{\text{Luft/PS}}$ & & -- & -- \\
-        Rauigkeit $\sigma_{\text{PS/Si}}$ & & -- & -- \\
-        \bottomrule
-    \end{tabular}
-\end{table}
+    \includegraphics[width=0.92\textwidth]{plots/detektorscan.pdf}
+    \caption{Detektorscan des Primärstrahls mit angepasster Gaußfunktion und markierter Halbwertsbreite (FWHM).}
+    \label{fig:detektorscan}
+\end{figure}
+\subsection{Z-Scan und Rockingscan}
 
+Als Nächstes wollen wir den Geometriewinkel $\alpha_g$ auf zwei Wegen bestimmen und damit den Geometriefaktor $G$ berechnen.
+
+Zuerst bestimmen wir die Strahlbreite $d_0$ aus dem Z-Scan gezeigt in Abbildung~\ref{fig:z_scan}. Dazu lesen wir ab, an welchen Positionen $z$ die Intensität beginnt abzufallen und wann sie vollständig abgeschattet ist. Für die beiden Strahlgrenzen erhalten wir $z_{\mathrm{start}} = 0{,}24\,\mathrm{mm}$ und $z_{\mathrm{ende}} = 0{,}40\,\mathrm{mm}$. Daraus erhalten wir die Strahlbreite
+\begin{equation}
+    d_0 = |z_{\mathrm{ende}} - z_{\mathrm{start}}| = 0{,}160\,\mathrm{mm} \,.
+\end{equation}
+Mit der Probenlänge $D = 20{,}0\,\mathrm{mm}$ berechnen wir den theoretischen Geometriewinkel
+\begin{equation}
+    \alpha_{g,\mathrm{theo}} = \arcsin\!\left(\frac{d_0}{D}\right) = 0{,}4584^\circ \,.
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{plots/z_scan.pdf}
+    \caption{Z-Scan zur Bestimmung der Strahlbreite $d_0$ mit markierten Strahlgrenzen.}
+    \label{fig:z_scan}
+\end{figure}
+
+Im zweiten Schritt lesen wir den Geometriewinkel direkt aus dem Rockingscan bei $2\Theta = 0^\circ$ ab in Abbildung~\ref{fig:rockingscan}. Dort fällt die Intensität symmetrisch um $0^\circ$ bis auf Null ab, und wir erhalten den experimentell gemessenen Geometriewinkel von
+\begin{equation}
+    \alpha_{g,\mathrm{mess}} = 0{,}450^\circ \,.
+\end{equation}
+Die relative Abweichung zwischen beiden Werten beträgt $1{,}83\,\%$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{plots/rockingscan.pdf}
+    \caption{Rockingscan bei $2\Theta = 0^\circ$ mit abgelesenem Geometriewinkel $\alpha_{g,\mathrm{mess}}$.}
+    \label{fig:rockingscan}
+\end{figure}
+
+Für die Korrektur der Reflektivität verwenden wir den Geometriefaktor $G$:
+\begin{equation}
+    G(\alpha_i) =
+    \begin{cases}
+        \dfrac{\sin(\alpha_i)}{\sin(\alpha_{g,\mathrm{theo}})} \,, & \text{für } 0^\circ < \alpha_i < \alpha_{g,\mathrm{theo}} \,, \\[10pt]
+        1 \,, & \text{für } \alpha_i \ge \alpha_{g,\mathrm{theo}} \,.
+    \end{cases}
+\end{equation}
+\subsection{Reflektivitätsscan, diffuser Untergrund und Geometriekorrektur}
+
+Als Nächstes werten wir den Reflektivitätsscan und den diffusen Scan aus. Beide Messungen nehmen wir im Winkelbereich von $\alpha_i = 0^\circ$ bis $2{,}5^\circ$ mit einer Schrittweite von $0{,}005^\circ$ und einer Messzeit von $5\,\mathrm{s}$ pro Messpunkt auf. Beim diffusen Scan verschieben wir den Detektorwinkel um $0{,}1^\circ$ gegenüber dem Einfallswinkel, um den diffus gestreuten Untergrund zu messen. In Abbildung~\ref{fig:refl_diff} sind beide Rohmessungen dargestellt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{plots/reflektivitaet_roh_diff.pdf}
+    \caption{Gemessene Intensitäten des Reflektivitätsscans und des diffusen Scans in Abhängigkeit vom Einfallswinkel $\alpha_i$.}
+    \label{fig:refl_diff}
+\end{figure}
+
+Um die wahre Reflektivität $R_{\mathrm{wahr}}$ zu erhalten, ziehen wir den diffusen Untergrund $I_{\mathrm{diff}}$ vom Reflektivitätsscan $I_{\mathrm{refl}}$ ab und normieren auf die maximale Primärstrahlintensität $I_{\max}$ aus dem Detektorscan. Da die Messzeit pro Punkt hier $5\,\mathrm{s}$ statt $1\,\mathrm{s}$ beträgt, teilen wir zusätzlich durch den Faktor $5$:
+\begin{equation}
+    R_{\mathrm{wahr}}(\alpha_i) = \frac{I_{\mathrm{refl}}(\alpha_i) - I_{\mathrm{diff}}(\alpha_i)}{5 \cdot I_{\max}} \,.
+\end{equation}
+
+Für den theoretischen Vergleich berechnen wir die exakte Fresnelreflektivität $R_F$ einer ideal glatten Siliziumoberfläche mit
+\begin{equation}
+    R_F(\alpha_i) = \left| \frac{k_{z,1} - k_{z,2}}{k_{z,1} + k_{z,2}} \right|^2
+\end{equation}
+mit den vertikalen Wellenvektoren $k_{z,j} = k_0 \sqrt{n_j^2 - \cos^2(\alpha_i)}$ für Luft ($n_1 = 1$) und Silizium ($n_2 = 1 - \delta_{\mathrm{Si}} + \mathrm{i}\beta_{\mathrm{Si}}$). Die wahre Reflektivität ist zusammen mit der theoretischen Fresnelreflektivität von Silizium in Abbildung~\ref{fig:refl_fresnel} dargestellt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{plots/reflektivitaet_fresnel.pdf}
+    \caption{Wahre Reflektivität der Probe nach Abzug des diffusen Untergrunds im Vergleich zur Fresnelreflektivität von Silizium.}
+    \label{fig:refl_fresnel}
+\end{figure}
+
+Anschließend korrigieren wir die wahre Reflektivität $R_{\mathrm{wahr}}$ im Bereich kleiner Einfallswinkel mithilfe des zuvor bestimmten Geometriefaktors $G(\alpha_i)$ über
+\begin{equation}
+    R_{\mathrm{korr}}(\alpha_i) = \frac{R_{\mathrm{wahr}}(\alpha_i)}{G(\alpha_i)} \,.
+\end{equation}
+In Abbildung~\ref{fig:refl_geo} sind die unkorrigierte und die korrigierte Reflektivität zusammen mit dem Geometriewinkel $\alpha_{g,\mathrm{theo}}$ dargestellt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{plots/reflektivitaet_geometrie.pdf}
+    \caption{Vergleich der unkorrigierten und geometriekorrigierten Reflektivität mit eingezeichnetem Geometriewinkel $\alpha_{g,\mathrm{theo}}$.}
+    \label{fig:refl_geo}
+\end{figure}
+\subsection{Abschätzung der Schichtdicke über Kiessig-Oszillationen}
+
+Weiter geht es mit der Schichtdicke $d$ der Polystyrolschicht, welche wir über die Kiessig-Oszillationen in der geometriekorrigierten Reflektivitätskurve abschätzen. Dazu suchen wir mit \texttt{scipy.signal.find\_peaks} die lokalen Minima der logarithmierten Reflektivität im Winkelbereich von $\alpha_i = 0{,}30^\circ$ bis $1{,}05^\circ$ dargestellt in Abbildung~\ref{fig:kiessig}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{plots/kiessig_minima.pdf}
+    \caption{Geometriekorrigierte Reflektivität mit den neun gefundenen Kiessig-Minima zur Abschätzung der Schichtdicke.}
+    \label{fig:kiessig}
+\end{figure}
+
+Insgesamt finden wir $N = 9$ aufeinanderfolgende Minima. Aus den Abständen $\Delta\alpha_k$ zwischen jeweils zwei benachbarten Minima berechnen wir den mittleren Winkelabstand $\overline{\Delta\alpha}$ und den Fehler des Mittelwerts $\Delta(\overline{\Delta\alpha})$
+\begin{equation}
+    \overline{\Delta\alpha} = (0{,}0725 \pm 0{,}0013)^\circ \,.
+\end{equation}
+
+Für die Berechnung der Schichtdicke verwenden wir die vereinfachte Kiessig-Formel mit der Wellenlänge $\lambda = 0{,}15406\,\mathrm{nm}$ wobei $\overline{\Delta\alpha}$ im Bogenmaß eingesetzt wird
+\begin{equation}
+    d_{\mathrm{Kiessig}} = \frac{\lambda}{2\,\overline{\Delta\alpha}} \, \qquad \Delta d_{\mathrm{Kiessig}} = d_{\mathrm{Kiessig}} \cdot \frac{\Delta(\overline{\Delta\alpha})}{\overline{\Delta\alpha}} \,.
+\end{equation}
+Für die Schichtdicke der Polystyrolschicht erhalten wir
+\begin{equation}
+    d_{\mathrm{Kiessig}} = (60{,}88 \pm 1{,}12)\,\mathrm{nm} \,.
+\end{equation}
+
+\subsection{Literaturwerte der Dispersion und kritische Winkel}
+
+Aus den Literaturwerten berechnen wir die theoretische Dispersion $\delta$ sowie die kritischen Winkel $\alpha_c$ für Polystyrol und Silizium.
+Für die Berechnung der Dispersion verwenden wir die Beziehung~\cite[S.~6]{Tolan1999}
+\begin{equation}
+    \delta = \frac{\lambda^2}{2\pi}\, r_e \rho
+\end{equation}
+mit der Wellenlänge $\lambda = 0{,}15406\,\mathrm{nm}$ der $\mathrm{Cu}$-$K_\alpha$-Strahlung und der Streulängendichte $r_e \rho$. Aus der Literatur entnehmen wir die Streulängendichten für Polystyrol und Silizium~\cite[Tab.~2.1, S.~7]{Tolan1999}:
+\begin{alignat*}{2}
+    &(r_e \rho)_{\mathrm{PS}} &&= 9{,}5 \cdot 10^{10}\,\mathrm{cm}^{-2} \,, \\
+    &(r_e \rho)_{\mathrm{Si}} &&= 20{,}0 \cdot 10^{10}\,\mathrm{cm}^{-2} \,.
+\end{alignat*}
+Damit berechnen wir für die beiden Dispersionen:
+\begin{alignat*}{2}
+    &\delta_{\mathrm{PS,theo}} &&= 3{,}59 \cdot 10^{-6} \,, \\
+    &\delta_{\mathrm{Si,theo}} &&= 7{,}56 \cdot 10^{-6} \,.
+\end{alignat*}
+In Tabelle~2.1 bei Tolan~\cite[S.~7]{Tolan1999} sind als gerundete Literaturwerte $\delta_{\mathrm{PS}} = 3{,}5 \cdot 10^{-6}$ und $\delta_{\mathrm{Si}} = 7{,}6 \cdot 10^{-6}$ angegeben.
+
+Für den kritischen Winkel der Totalreflexion gilt~\cite[S.~6]{Tolan1999}:
+\begin{equation}
+    \alpha_c = \sqrt{2\delta} \,.
+\end{equation}
+Für Einfallswinkel $\alpha_i \le \alpha_c$ tritt externe Totalreflexion auf, sodass die Röntgenstrahlung vollständig an der Oberfläche reflektiert wird. Oberhalb von $\alpha_c$ dringt sie in das Material ein und die Reflektivität fällt stark ab. Setzen wir die berechneten Dispersionen ein und rechnen das Ergebnis in Grad um, erhalten wir die theoretischen kritischen Winkel
+\begin{alignat*}{2}
+    &\alpha_{c,\mathrm{PS,theo}} &&= 0{,}153^\circ \,, \\
+    &\alpha_{c,\mathrm{Si,theo}} &&= 0{,}223^\circ \,.
+\end{alignat*}
+\subsection{Bestimmung des Dispersionsprofils mit dem Parratt-Algorithmus}
+
+Dann bestimmen wir die Schichtdicke $d$, die Dispersionen $\delta$ und die Rauigkeiten $\sigma$ unseres Schichtsystems aus Luft, Polystyrol (PS) und Silizium (Si) mithilfe des Parratt-Algorithmus.
+
+Für jede Schicht $j \in \{1, 2, 3\}$ (Luft, Polystyrol, Silizium) verwenden wir den komplexen Brechungsindex $n_j = 1 - \delta_j + \mathrm{i}\beta_j$ und die $z$-Komponente des Wellenvektors
+\begin{equation}
+    k_{z,j} = k_0 \sqrt{n_j^2 - \cos^2(\alpha_i)}
+\end{equation}
+mit $k_0 = 2\pi / \lambda$. Für die Absorptionskoeffizienten verwenden wir die aus den linearen Absorptionskoeffizienten $\mu_{\mathrm{PS}} = 4\,\mathrm{cm}^{-1}$ und $\mu_{\mathrm{Si}} = 141\,\mathrm{cm}^{-1}$~\cite[Tab.~2.1, S.~7]{Tolan1999} über $\beta = \frac{\lambda}{4\pi}\mu$~\cite[S.~6]{Tolan1999} berechneten Werte $\beta_{\mathrm{PS}} = 4{,}9 \cdot 10^{-9}$ und $\beta_{\mathrm{Si}} = 1{,}73 \cdot 10^{-7}$. Für die Rauigkeit $\sigma_j$ der Grenzflächen multiplizieren wir die Fresnel-Reflexionskoeffizienten mit einem Dämpfungsfaktor (Névot-Croce-Faktor)~\cite{anleitungV44, Tolan1999}
+\begin{equation}
+    r_{j,j+1} = \frac{k_{z,j} - k_{z,j+1}}{k_{z,j} + k_{z,j+1}} \cdot \exp\!\left(-2\,k_{z,j}\,k_{z,j+1}\,\sigma_j^2\right) \,.
+\end{equation}
+Für unser Einschichtsystem auf einem unendlich dicken Substrat ergibt sich die gesamte Reflexionsamplitude $X_1$ rekursiv über den Parratt-Algorithmus zu
+\begin{equation}
+    X_1 = \frac{r_{1,2} + r_{2,3}\,\exp\!\left(2\mathrm{i}\,k_{z,2}\,d\right)}{1 + r_{1,2}\,r_{2,3}\,\exp\!\left(2\mathrm{i}\,k_{z,2}\,d\right)}
+\end{equation}
+und die Reflektivität über $R(\alpha_i) = |X_1|^2$.
+
+Wir passen dieses Modell in Python an die logarithmierte, geometriekorrigierte Reflektivitätskurve an. Die Anpassung liefert uns folgende Parameter
+\begin{alignat*}{2}
+    &d_{\mathrm{Parratt}}      &&= (57{,}89 \pm 0{,}27)\,\mathrm{nm} \,, \\
+    &\delta_{\mathrm{PS}}      &&= (3{,}31 \pm 0{,}18) \cdot 10^{-6} \,, \\
+    &\delta_{\mathrm{Si}}      &&= (8{,}54 \pm 0{,}14) \cdot 10^{-6} \,, \\
+    &\sigma_{\mathrm{PS}}      &&= (1{,}81 \pm 0{,}15)\,\mathrm{nm} \,, \\
+    &\sigma_{\mathrm{Si}}      &&= (0{,}343 \pm 0{,}015)\,\mathrm{nm} \,.
+\end{alignat*}
+Aus den angepassten Dispersionen ergeben sich über $\alpha_c = \sqrt{2\delta}$ die experimentellen kritischen Winkel zu
+\begin{alignat*}{2}
+    &\alpha_{c,\mathrm{PS}} &&= 0{,}147^\circ \,, \\
+    &\alpha_{c,\mathrm{Si}} &&= 0{,}237^\circ \,.
+\end{alignat*}
+In Abbildung~\ref{fig:parratt_fit} ist die geometriekorrigierte Reflektivität zusammen mit der angepassten Parratt-Kurve dargestellt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{plots/parratt_fit.pdf}
+    \caption{Geometriekorrigierte Reflektivität mit angepasstem Parratt-Algorithmus.}
+    \label{fig:parratt_fit}
+\end{figure}
+
+Um zu untersuchen, wie empfindlich die Reflektivitätskurve auf die einzelnen Parameter reagiert, variieren wir Schichtdicke, Dispersion und Rauigkeit jeweils einzeln um die ermittelten Fit-Werte. Das Ergebnis dieser Parametervariation ist in Abbildung~\ref{fig:parratt_sens} dargestellt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{plots/parratt_sensitivitaet.pdf}    \caption{Einfluss der einzelnen Fit-Parameter Schichtdicke $d$, Dispersion $\delta$ und Rauigkeit $\sigma$ auf die berechnete Reflektivitätskurve.}
+    \label{fig:parratt_sens}
+\end{figure}
+
+Dabei zeigt sich, dass die Schichtdicke $d$ die Periode der Kiessig-Oszillationen bestimmt und die Dispersion $\delta$ die Lage der kritischen Winkel und die Amplitude der Oszillationen festlegt. Die Rauigkeiten $\sigma_{\mathrm{PS}}$ und $\sigma_{\mathrm{Si}}$ dämpfen die Intensität bei größeren Einfallswinkeln.
+Zum Schluss vergleichen wir die beiden bestimmten Werte für die Schichtdicke der Polystyrolschicht
+\begin{alignat*}{2}
+    &d_{\mathrm{Kiessig}} &&= (60{,}88 \pm 1{,}12)\,\mathrm{nm} \,, \\
+    &d_{\mathrm{Parratt}} &&= (57{,}89 \pm 0{,}27)\,\mathrm{nm} \,.
+\end{alignat*}
+Die relative Abweichung zwischen beiden Methoden beträgt $5{,}16\,\%$.
+\newpage
 \section{Diskussion}
 
+Wir vergleichen die theoretischen werte mit den experimentell bestimmten Werten mit der prozentualen Abweichung
+\begin{equation}
+    \Delta_{\mathrm{rel}} = \frac{|x_{\mathrm{exp}} - x_{\mathrm{theo}}|}{x_{\mathrm{theo}}} \cdot 100\,\%
+\end{equation}
+
+Zunächst wurde im Detektorscan der Primärstrahl ohne Probe untersucht. Die Gauß-Anpassung lieferte eine maximale Intensität von $I_{\max} = (2{,}846 \pm 0{,}043) \cdot 10^5\,\mathrm{s}^{-1}$ und eine Halbwertsbreite von $\mathrm{FWHM} = (0{,}0918 \pm 0{,}0016)^\circ$. Die Unsicherheiten der Fit-Parameter $A$, $b$, $\mu$ und $\sigma$ wurden aus der Hauptdiagonale der Kovarianzmatrix bestimmt und anschließend mithilfe der Gaußschen Fehlerfortpflanzung auf $I_{\max}$ und $\mathrm{FWHM}$ übertragen. Das Maximum lag mit $\mu = (-0{,}00070 \pm 0{,}00066)^\circ$ innerhalb der Messunsicherheit bei $0^\circ$, was auf eine gute Nullpunktjustage des Detektors hinweist.
+
+Im nächsten Schritt wurden der Z-Scan und der Rockingscan ausgewertet, um den Geometriewinkel $\alpha_g$ zu bestimmen. Aus der im Z-Scan abgelesenen Strahlbreite $d_0 = 0{,}160\,\mathrm{mm}$ ergab sich ein theoretischer Geometriewinkel von $\alpha_{g,\mathrm{theo}} = 0{,}4584^\circ$. Der direkt aus dem Rockingscan abgelesene Wert betrug $\alpha_{g,\mathrm{mess}} = 0{,}450^\circ$. Daraus ergibt sich eine geringe relative Abweichung von $1{,}83\,\%$. Da beide Werte direkt aus den diskreten Messpunkten der Scans abgelesen wurden, wurde hier auf eine statistische Fehlerrechnung verzichtet. Die gute Übereinstimmung beider Methoden zeigt, dass die Probe parallel zum Röntgenstrahl justiert wurde und der berechnete Geometriefaktor $G(\alpha_i)$ verwendet werden darf.
+
+Weiter beim Reflektivitätsscan wurde der diffus gestreute Untergrund abgezogen und die Intensität auf $5 \cdot I_{\max}$ normiert, um die fünffache Messzeit zu berücksichtigen. Im Vergleich zur exakten Fresnelreflektivität $R_F$ einer ideal glatten Siliziumoberfläche fällt die wahre Reflektivität $R_{\mathrm{wahr}}$ bei größeren Einfallswinkeln deutlich stärker ab und zeigt ausgeprägte Kiessig-Oszillationen. Dies entspricht der Erwartung für eine dünne Polystyrolschicht mit rauer Oberfläche. Bei sehr kleinen Winkeln nahe $\alpha_i = 0^\circ$ führt die Division durch $\sin(\alpha_i)$ jedoch zu einer künstlichen Überhöhung der Kurve, weshalb dieser Bereich nicht verwendet wurde.
+
+Mit den Kiessig-Minima wurde eine Schichtdicke von $d_{\mathrm{Kiessig}} = (60{,}88 \pm 1{,}12)\,\mathrm{nm}$ berechnet. Als Unsicherheit für den mittleren Winkelabstand $\overline{\Delta\alpha} = (0{,}0725 \pm 0{,}0013)^\circ$ wurde der Fehler des Mittelwerts verwendet, da sich aus den neun Minima acht einzelne Abstände ergeben, deren statistische Streuung die Messunsicherheit widerspiegelt. Über die Gaußsche Fehlerfortpflanzung wurde dieser Fehler auf $d_{\mathrm{Kiessig}}$ übertragen.
+
+Abschließend wurde das vollständige Dispersionsprofil mithilfe des Parratt-Algorithmus an die logarithmierte, geometriekorrigierte Reflektivitätskurve angepasst. Die Unsicherheiten der Fit-Parameter wurden wie beim Detektorscan aus der Kovarianzmatrix der nichtlinearen Ausgleichsrechnung bestimmt. Für die Dispersionen ergaben sich $\delta_{\mathrm{PS}} = (3{,}31 \pm 0{,}18) \cdot 10^{-6}$ und $\delta_{\mathrm{Si}} = (8{,}54 \pm 0{,}14) \cdot 10^{-6}$. 
+Verglichen mit den aus der Literatur~\cite[S.~6--7]{Tolan1999} berechneten Theoriewerten $\delta_{\mathrm{PS,theo}} = 3{,}59 \cdot 10^{-6}$ und $\delta_{\mathrm{Si,theo}} = 7{,}56 \cdot 10^{-6}$ liegen die Abweichungen bei $7{,}80\,\%$ für Polystyrol und $12{,}96\,\%$ für Silizium. Die experimentell bestimmten kritischen Winkel $\alpha_{c,\mathrm{PS}} = 0{,}147^\circ$ und $\alpha_{c,\mathrm{Si}} = 0{,}237^\circ$ weichen um $3{,}92\,\%$ beziehungsweise $6{,}28\,\%$ von den theoretischen Werten $\alpha_{c,\mathrm{PS,theo}} = 0{,}153^\circ$ und $\alpha_{c,\mathrm{Si,theo}} = 0{,}223^\circ$ ab. Weil die Abweichungen teilweise größer als die reinen Fit-Unsicherheiten sind, spielen systematische Fehler eine Rolle, wie kleine Restfehler bei der Winkeljustage, Ungenauigkeiten der Geometriekorrektur nahe der Totalreflexionskante.
+
+Für die Rauigkeiten lieferte der Parratt-Fit $\sigma_{\mathrm{PS}} = (1{,}81 \pm 0{,}15)\,\mathrm{nm}$ an der Oberfläche und $\sigma_{\mathrm{Si}} = (0{,}343 \pm 0{,}015)\,\mathrm{nm}$ an der Grenzfläche zum Siliziumsubstrat. Beide Werte sind physikalisch plausibel, da ein polierter Siliziumwafer sehr glatt ist, während der Polymerfilm eine Oberflächenrauigkeit aufweist. Die Sensitivitätsanalyse zeigt dass die Parameter $d$, $\delta$ und $\sigma$ unterschiedliche Merkmale der Kurve bestimmen und sich daher gut voneinander trennen lassen. Bei großen Einfallswinkeln oberhalb von etwa $1{,}5^\circ$ nimmt das statistische Rauschen stark zu, da die reflektierte Intensität in den Bereich des diffusen Untergrunds absinkt.
+
+Vergleicht man abschließend die beiden bestimmten Schichtdicken $d_{\mathrm{Kiessig}} = (60{,}88 \pm 1{,}12)\,\mathrm{nm}$ und $d_{\mathrm{Parratt}} = (57{,}89 \pm 0{,}27)\,\mathrm{nm}$, so erhalten wir eine relative Abweichung von $5{,}16\,\%$. Dass liegt daran, dass die vereinfachte Kiessig-Formel Brechungseffekte an der Schichtoberfläche vernachlässigt und streng genommen nur weit oberhalb des kritischen Winkels gilt. Der Parratt-Algorithmus berücksichtigt hingegen Brechung, Absorption und Rauigkeit über den gesamten Winkelbereich und liefert daher das genauere Ergebnis.
+
+Insgesamt konnten die Schichtdicke, die Dispersionen, die kritischen Winkel sowie die Grenzflächenrauigkeiten der Polystyrolschicht auf dem Siliziumwafer mithilfe der Röntgenreflektometrie erfolgreich bestimmt werden.
 \newpage
 
-\section{Literatur}
 \begin{thebibliography}{9}
     \bibitem{anleitungV44}
     TU Dortmund, Fakultät Physik: \emph{Versuchsanleitung V44 -- Röntgenreflektometrie}.
-\end{thebibliography}
 
+    \bibitem{Tolan1999}
+    Metin Tolan: \emph{X-Ray Scattering from Soft-Matter Thin Films: Materials Science and Basic Research}. Springer-Verlag, Berlin, Heidelberg, 1999.
+\end{thebibliography}
 \newpage
 
-\section{Anhang: Programmcode und Originaldaten}
 
 \end{document}

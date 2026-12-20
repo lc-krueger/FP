@@ -2,8 +2,7 @@ import numpy as np # type: ignore
 import matplotlib.pyplot as plt # type: ignore
 from scipy.optimize import curve_fit # type: ignore
 
-alpha, I = np.genfromtxt("data/detektorscan.uxd", unpack=True, comments=";")
-
+alpha, I = np.genfromtxt("data/detektorscan.uxd", unpack=True, skip_header=56)
 def gauss(x, A, mu, sigma, b):
     return A * np.exp(-0.5 * ((x - mu) / sigma) ** 2) + b
 
@@ -32,7 +31,7 @@ plt.axvline(mu - fwhm / 2, color="gray", linestyle="--", label="FWHM")
 plt.axvline(mu + fwhm / 2, color="gray", linestyle="--")
 
 plt.xlabel(r"$\alpha$ / $^\circ$")
-plt.ylabel(r"$I$ / Hits/s")
+plt.ylabel(r"$I$ / $\mathrm{s}^{-1}$")
 plt.grid()
 plt.legend()
 plt.tight_layout()
