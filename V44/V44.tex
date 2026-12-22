@@ -176,15 +176,15 @@ Die erste Näherung des Cosinus für kleine Winkel
 
 ermöglicht die Angabe des kritischen Winkels, ab dem Totalreflexion auftritt, nach
 
-\begin{equation*}
+\begin{equation}
 \theta_{\mathrm{c}} \approx \sqrt{2\delta}.
-\end{equation*}
-
+\label{eq:krit_winkel}
+\end{equation}
 Es lässt sich damit gemäß 
 
 \begin{equation}
 \delta = \frac{\rho_{\mathrm{e}} r_{\mathrm{e}} \lambda^2}{2\pi}
-\label{eq:e_dens}
+\label{eq:dens}
 \end{equation}
 
 mit dem klassischen Elektronenradius $r_{\mathrm{e}}$ und der Wellenlänge der Röntgenstrahlung $\lambda$ ein Zusammenhang zur Elektronendichte des Materials $\rho_{\mathrm{e}}$
@@ -290,10 +290,10 @@ durch die Intererenz der Röntgenwellen an einer Grenzschicht entstehen. Die dur
 direkt reflektierten Welle, sodass die Breite der Oszillationen oberhalb des kritischen Winkels im Gültigkeitsbereich der Kleinwinkelnäherung
 die Bestimmung der Dicke nach 
 
-\begin{equation*}
+\begin{equation}
 d \approx \frac{\lambda}{2\Delta\theta}
-\end{equation*}
-
+\label{eq:kiessig}
+\end{equation}
 aus der Reflektivitätskurve ermöglicht. \cite[S.~35--36]{dobbelaere2017}
 Die Elektronendichte des Materials lässt sich mit der zuvor erwähnten \eqref{eq:dens} bestimmen.
 Der \textit{Parratt-Algorithmus} ist ein Verfahren zur Modellierung einer theoretischen Reflektivitätskurve, aus der sich Schichtdicken und Oberflächenrauigkeiten
@@ -529,14 +529,7 @@ Die relative Abweichung zwischen beiden Werten beträgt $1{,}83\,\%$.
     \label{fig:rockingscan}
 \end{figure}
 
-Für die Korrektur der Reflektivität verwenden wir den Geometriefaktor $G$:
-\begin{equation}
-    G(\alpha_i) =
-    \begin{cases}
-        \dfrac{\sin(\alpha_i)}{\sin(\alpha_{g,\mathrm{theo}})} \,, & \text{für } 0^\circ < \alpha_i < \alpha_{g,\mathrm{theo}} \,, \\[10pt]
-        1 \,, & \text{für } \alpha_i \ge \alpha_{g,\mathrm{theo}} \,.
-    \end{cases}
-\end{equation}
+Für die Korrektur der Reflektivität verwenden wir den Geometriefaktor $G(\alpha_i)$ aus \eqref{eq:geom_factor} mit $\alpha_g = \alpha_{g,\mathrm{theo}}$, wobei $D / d_0 = 1 / \sin(\alpha_{g,\mathrm{theo}})$ gilt.
 \subsection{Reflektivitätsscan, diffuser Untergrund und Geometriekorrektur}
 
 Als Nächstes werten wir den Reflektivitätsscan und den diffusen Scan aus. Beide Messungen nehmen wir im Winkelbereich von $\alpha_i = 0^\circ$ bis $2{,}5^\circ$ mit einer Schrittweite von $0{,}005^\circ$ und einer Messzeit von $5\,\mathrm{s}$ pro Messpunkt auf. Beim diffusen Scan verschieben wir den Detektorwinkel um $0{,}1^\circ$ gegenüber dem Einfallswinkel, um den diffus gestreuten Untergrund zu messen. In Abbildung~\ref{fig:refl_diff} sind beide Rohmessungen dargestellt.
@@ -553,11 +546,7 @@ Um die wahre Reflektivität $R_{\mathrm{wahr}}$ zu erhalten, ziehen wir den diff
     R_{\mathrm{wahr}}(\alpha_i) = \frac{I_{\mathrm{refl}}(\alpha_i) - I_{\mathrm{diff}}(\alpha_i)}{5 \cdot I_{\max}} \,.
 \end{equation}
 
-Für den theoretischen Vergleich berechnen wir die exakte Fresnelreflektivität $R_F$ einer ideal glatten Siliziumoberfläche mit
-\begin{equation}
-    R_F(\alpha_i) = \left| \frac{k_{z,1} - k_{z,2}}{k_{z,1} + k_{z,2}} \right|^2
-\end{equation}
-mit den vertikalen Wellenvektoren $k_{z,j} = k_0 \sqrt{n_j^2 - \cos^2(\alpha_i)}$ für Luft ($n_1 = 1$) und Silizium ($n_2 = 1 - \delta_{\mathrm{Si}} + \mathrm{i}\beta_{\mathrm{Si}}$). Die wahre Reflektivität ist zusammen mit der theoretischen Fresnelreflektivität von Silizium in Abbildung~\ref{fig:refl_fresnel} dargestellt.
+Für den theoretischen Vergleich berechnen wir die exakte Fresnelreflektivität $R_F(\alpha_i) = |r_{1,2}|^2$ einer ideal glatten Siliziumoberfläche mithilfe von \eqref{eq:fresnel-coeff} und den vertikalen Wellenvektoren $k_{z,j} = k_0 \sqrt{n_j^2 - \cos^2(\alpha_i)}$ für Luft ($n_1 = 1$) und Silizium ($n_2 = 1 - \delta_{\mathrm{Si}} + \mathrm{i}\beta_{\mathrm{Si}}$). Die wahre Reflektivität ist zusammen mit der theoretischen Fresnelreflektivität von Silizium in Abbildung~\ref{fig:refl_fresnel} dargestellt.
 
 \begin{figure}[H]
     \centering
@@ -594,9 +583,9 @@ Insgesamt finden wir $N = 9$ aufeinanderfolgende Minima. Aus den Abständen $\De
     \overline{\Delta\alpha} = (0{,}0725 \pm 0{,}0013)^\circ \,.
 \end{equation}
 
-Für die Berechnung der Schichtdicke verwenden wir die vereinfachte Kiessig-Formel mit der Wellenlänge $\lambda = 0{,}15406\,\mathrm{nm}$ wobei $\overline{\Delta\alpha}$ im Bogenmaß eingesetzt wird
+Für die Berechnung der Schichtdicke verwenden wir die vereinfachte Kiessig-Formel \eqref{eq:kiessig} mit der Wellenlänge $\lambda = 0{,}15406\,\mathrm{nm}$, wobei $\overline{\Delta\alpha}$ im Bogenmaß eingesetzt wird. Die zugehörige Unsicherheit ergibt sich über Gaußsche Fehlerfortpflanzung zu $\Delta d_{\mathrm{Kiessig}} = d_{\mathrm{Kiessig}} \cdot \frac{\Delta(\overline{\Delta\alpha})}{\overline{\Delta\alpha}}$. Für die Schichtdicke der Polystyrolschicht erhalten wir
 \begin{equation}
-    d_{\mathrm{Kiessig}} = \frac{\lambda}{2\,\overline{\Delta\alpha}} \, \qquad \Delta d_{\mathrm{Kiessig}} = d_{\mathrm{Kiessig}} \cdot \frac{\Delta(\overline{\Delta\alpha})}{\overline{\Delta\alpha}} \,.
+    d_{\mathrm{Kiessig}} = (60{,}88 \pm 1{,}12)\,\mathrm{nm} \,.
 \end{equation}
 Für die Schichtdicke der Polystyrolschicht erhalten wir
 \begin{equation}
@@ -605,12 +594,7 @@ Für die Schichtdicke der Polystyrolschicht erhalten wir
 
 \subsection{Literaturwerte der Dispersion und kritische Winkel}
 
-Aus den Literaturwerten berechnen wir die theoretische Dispersion $\delta$ sowie die kritischen Winkel $\alpha_c$ für Polystyrol und Silizium.
-Für die Berechnung der Dispersion verwenden wir die Beziehung~\cite[S.~6]{Tolan1999}
-\begin{equation}
-    \delta = \frac{\lambda^2}{2\pi}\, r_e \rho
-\end{equation}
-mit der Wellenlänge $\lambda = 0{,}15406\,\mathrm{nm}$ der $\mathrm{Cu}$-$K_\alpha$-Strahlung und der Streulängendichte $r_e \rho$. Aus der Literatur entnehmen wir die Streulängendichten für Polystyrol und Silizium~\cite[Tab.~2.1, S.~7]{Tolan1999}:
+Aus den Literaturwerten berechnen wir die theoretische Dispersion $\delta$ über \eqref{eq:e_dens}~\cite[S.~6]{Tolan1999} mit der Wellenlänge $\lambda = 0{,}15406\,\mathrm{nm}$ der $\mathrm{Cu}$-$K_\alpha$-Strahlung und den Streulängendichten aus der Literatur~\cite[Tab.~2.1, S.~7]{Tolan1999}:
 \begin{alignat*}{2}
     &(r_e \rho)_{\mathrm{PS}} &&= 9{,}5 \cdot 10^{10}\,\mathrm{cm}^{-2} \,, \\
     &(r_e \rho)_{\mathrm{Si}} &&= 20{,}0 \cdot 10^{10}\,\mathrm{cm}^{-2} \,.
@@ -622,10 +606,11 @@ Damit berechnen wir für die beiden Dispersionen:
 \end{alignat*}
 In Tabelle~2.1 bei Tolan~\cite[S.~7]{Tolan1999} sind als gerundete Literaturwerte $\delta_{\mathrm{PS}} = 3{,}5 \cdot 10^{-6}$ und $\delta_{\mathrm{Si}} = 7{,}6 \cdot 10^{-6}$ angegeben.
 
-Für den kritischen Winkel der Totalreflexion gilt~\cite[S.~6]{Tolan1999}:
-\begin{equation}
-    \alpha_c = \sqrt{2\delta} \,.
-\end{equation}
+Für den kritischen Winkel der Totalreflexion verwenden wir \eqref{eq:krit_winkel}~\cite[S.~6]{Tolan1999}. Für Einfallswinkel $\alpha_i \le \alpha_c$ tritt externe Totalreflexion auf, sodass die Röntgenstrahlung vollständig an der Oberfläche reflektiert wird. Oberhalb von $\alpha_c$ dringt sie in das Material ein und die Reflektivität fällt stark ab. Setzen wir die berechneten Dispersionen ein und rechnen das Ergebnis in Grad um, erhalten wir die theoretischen kritischen Winkel
+\begin{alignat*}{2}
+    &\alpha_{c,\mathrm{PS,theo}} &&= 0{,}153^\circ \,, \\
+    &\alpha_{c,\mathrm{Si,theo}} &&= 0{,}223^\circ \,.
+\end{alignat*}
 Für Einfallswinkel $\alpha_i \le \alpha_c$ tritt externe Totalreflexion auf, sodass die Röntgenstrahlung vollständig an der Oberfläche reflektiert wird. Oberhalb von $\alpha_c$ dringt sie in das Material ein und die Reflektivität fällt stark ab. Setzen wir die berechneten Dispersionen ein und rechnen das Ergebnis in Grad um, erhalten wir die theoretischen kritischen Winkel
 \begin{alignat*}{2}
     &\alpha_{c,\mathrm{PS,theo}} &&= 0{,}153^\circ \,, \\
@@ -639,16 +624,7 @@ Für jede Schicht $j \in \{1, 2, 3\}$ (Luft, Polystyrol, Silizium) verwenden wir
 \begin{equation}
     k_{z,j} = k_0 \sqrt{n_j^2 - \cos^2(\alpha_i)}
 \end{equation}
-mit $k_0 = 2\pi / \lambda$. Für die Absorptionskoeffizienten verwenden wir die aus den linearen Absorptionskoeffizienten $\mu_{\mathrm{PS}} = 4\,\mathrm{cm}^{-1}$ und $\mu_{\mathrm{Si}} = 141\,\mathrm{cm}^{-1}$~\cite[Tab.~2.1, S.~7]{Tolan1999} über $\beta = \frac{\lambda}{4\pi}\mu$~\cite[S.~6]{Tolan1999} berechneten Werte $\beta_{\mathrm{PS}} = 4{,}9 \cdot 10^{-9}$ und $\beta_{\mathrm{Si}} = 1{,}73 \cdot 10^{-7}$. Für die Rauigkeit $\sigma_j$ der Grenzflächen multiplizieren wir die Fresnel-Reflexionskoeffizienten mit einem Dämpfungsfaktor (Névot-Croce-Faktor)~\cite{anleitungV44, Tolan1999}
-\begin{equation}
-    r_{j,j+1} = \frac{k_{z,j} - k_{z,j+1}}{k_{z,j} + k_{z,j+1}} \cdot \exp\!\left(-2\,k_{z,j}\,k_{z,j+1}\,\sigma_j^2\right) \,.
-\end{equation}
-Für unser Einschichtsystem auf einem unendlich dicken Substrat ergibt sich die gesamte Reflexionsamplitude $X_1$ rekursiv über den Parratt-Algorithmus zu
-\begin{equation}
-    X_1 = \frac{r_{1,2} + r_{2,3}\,\exp\!\left(2\mathrm{i}\,k_{z,2}\,d\right)}{1 + r_{1,2}\,r_{2,3}\,\exp\!\left(2\mathrm{i}\,k_{z,2}\,d\right)}
-\end{equation}
-und die Reflektivität über $R(\alpha_i) = |X_1|^2$.
-
+mit $k_0 = 2\pi / \lambda$. Für die Absorptionskoeffizienten verwenden wir die aus den linearen Absorptionskoeffizienten $\mu_{\mathrm{PS}} = 4\,\mathrm{cm}^{-1}$ und $\mu_{\mathrm{Si}} = 141\,\mathrm{cm}^{-1}$~\cite[Tab.~2.1, S.~7]{Tolan1999} über $\beta = \frac{\lambda}{4\pi}\mu$~\cite[S.~6]{Tolan1999} berechneten Werte $\beta_{\mathrm{PS}} = 4{,}9 \cdot 10^{-9}$ und $\beta_{\mathrm{Si}} = 1{,}73 \cdot 10^{-7}$. Die Grenzflächenrauigkeiten $\sigma_j$ werden über die modifizierten Fresnel-Reflexionskoeffizienten \eqref{eq:roughness_mod} in der Parratt-Rekursion \eqref{eq:parratt} berücksichtigt~\cite{anleitungV44, Tolan1999}, woraus sich für unser Einschichtsystem die Reflektivität $R(\alpha_i) = |\mathcal{R}_0|^2$ ergibt.
 Wir passen dieses Modell in Python an die logarithmierte, geometriekorrigierte Reflektivitätskurve an. Die Anpassung liefert uns folgende Parameter
 \begin{alignat*}{2}
     &d_{\mathrm{Parratt}}      &&= (57{,}89 \pm 0{,}27)\,\mathrm{nm} \,, \\
