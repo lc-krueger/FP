@@ -16,9 +16,11 @@ PYTHON = MPLBACKEND=Agg python3
 
 .PHONY: all plots clean
 
+BILDER = $(wildcard bilder/*.png)
+
 all: $(MAIN).pdf
 
-$(MAIN).pdf: $(MAIN).tex $(PLOTS)
+$(MAIN).pdf: $(MAIN).tex $(PLOTS) $(BILDER)
 	lualatex -interaction=nonstopmode -halt-on-error $(MAIN).tex
 	lualatex -interaction=nonstopmode -halt-on-error $(MAIN).tex
 

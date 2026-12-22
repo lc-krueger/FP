@@ -23,35 +23,441 @@ Ziel dieses Versuchs ist die zerstörungsfreie Untersuchung einer dünnen Polyst
 \section{Theorie}
 
 \subsection{Erzeugung von Röntgenstrahlung und Göbelspiegel}
+
+Röngenstrahlen sind elektromagnetische Wellen, die energetisch über $E = \frac{h\,c}{\lambda}$ etwa dem Wellenlängenbereich von $10^{-3}\,\mathrm{nm} \leq \lambda \leq 10^{1}\,\mathrm{nm}$ zugeordnet werden. \cite[S.~5]{spiess2019}
+Zur technischen Erzeugung ebendieser wird typischerweise eine evakuierte Röntgenröhre verwendet, in der aus einer aufgeheizten Glühkathode austretende Elektronen in einem elektrischen 
+Feld beschleunigt werden und durch Auftreffen auf die Anode abgebremst werden. Ein schematischer Aufbau kann in \autoref{fig:xray_tube} betrachtet werden.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{xray_tube.png}
+    \caption{Schema einer Röntgenröhre. \cite{lecturio_roentgenroehre}.}
+    \label{fig:xray_tube}
+\end{figure}
+
+Das Spektrum der so entstandene Strahlung lässt sich in zwei überlagerte Teilspektren einteilen.
+Das kontinuierliche \textit{Bremsspektrum} deckt einen großen Wellenlängenbereich ab einer Grenzwellenlänge 
+
+\begin{equation*}
+\lambda_{\min} = \frac{hc}{eU}
+\end{equation*}
+
+ab, wobei $U$ die Beschleunigungsspannung innerhalb der Röhre darstellt und multipliziert mit der Elementarladung $e$ damit die 
+maximal von den Elektronen als Bremsstrahlung abgegebene Energie ist.
+$h$ ist hier das Planck'sche Wirkungsquantum, $c$ die Vakuumlichtgeschwindigkeit.
+Es entsteht durch das Abbremsen der beschleunigten Eklektronen im Coulombfeld der Anodenatomkerne. Die Verzögerung ist abhängig von der Distanz zum Atomkern,
+was das Entstehen eines kontinuierlichen Spektrums mit einer Maximalintensität und einer asymptotisch abfallenden Intensität in Richtung kleinerer Energien begründet.
+In \autoref{fig:brems} lässt sich schematisch der beschriebene Bremsprozess betrachten.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{brems.png}
+    \caption{Abbremsen von Elektronen im Coulombfeld eines Atomkerns. \cite{dibblin_xraytube}.}
+    \label{fig:brems}
+\end{figure}
+
+
+Das \textit{charakteristische Röntgenspektrum} entsteht hingegen durch Stöße der beschleunigten Elektronen mit Elektronen der inneren Schalen der Anodenatome.
+Hierbei werden diese aus dem Atom gelöst und Elektronen aus höheren Schalen fallen in den freigewordenen Zustand, wa sin \autoref{fig:char} zu sehen ist.
+Die Energiedifferenz wird gemäß der Art des Übergangs als Photon charakteristischer Wellenlänge frei. 
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{char.png}
+    \caption{Entstehtung charakteristischer Strahlung durch Herausschlagen eines Elektrons aus der inneren Schale. \cite{dibblin_xraytube}.}
+    \label{fig:char}
+\end{figure}
+
+Die entstehende Linienstrahlung wird nach Zielschale und der Schale benannt, in der sich das Elektron zuvor befand. Zusätzlich
+kann noch weiter bezüglich der Feinstrukturaufspaltung bezeichnet werden, was für Kupfer schematisch in \autoref{fig:char_copper} gezeigt ist.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{char_copper.png}
+    \caption{Die ersten drei K-Linien von Kupfer. Quelle: \cite{charakteristische_roentgenstrahlung}.}
+    \label{fig:char_copper}
+\end{figure}
+
+Die Überlagerung von Brems- und charakteristischem Spektrum liefert ein typisches Röntgenspektrum. Dieses ist exemplarisch in \autoref{fig:xray_spec} zu betrachten.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{xray_spec.png}
+    \caption{Typisches Spektrum einer Röntgenröhre. Quelle: \cite{dibblin_xraytube}.}
+    \label{fig:xray_spec}
+\end{figure}
+
+Eine Möglichkeit zur Kollimation und Monochromatisierung der so entstandenen Strahlung liefert ein \textit{Göbelspiegel},
+der durch seine gekrümmte Geometrie und Beschichtung mit dünnen Schichten unterschiedlicher Materialien (Multilayer) mit variabler lateraler Schichtdicke, Vgl.  \autoref{fig:parabol},
+durch Bragg-Reflexion eine Auswahl der Wellenlänge und Parallelisierung des Strahls erlaubt. \cite{schuster_goebel1995}
+Dieser Vorgang ist in \autoref{fig:bragg} gezeigt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{parabol.png}
+    \caption{Schematischer Aufbau eines parabolischen Mehrschichtspiegels nach \cite[Abb.~1]{wohlschloegl2008}.}
+    \label{fig:parabol}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{bragg.png}
+    \caption{Schematische Darstellung der Bragg-Reflexion an einem Mehrschichtspiegel nach \cite[Folie~42]{golden2024}.}
+    \label{fig:bragg}
+\end{figure}
+
+
+
 \subsection{Röntgenstrahlung an einer Grenzfläche}
+
+
+Monochromomatische Röntgenstrahlung lässt sich als zeitliche und räumliche Ausbreitung einer elektromagnetischen Welle über eine komplexe Exponentialfunktion 
+
+\begin{equation*}
+E(x,t) = E_0 \, \mathrm{e}^{\mathrm{i}(kx-\omega t)}
+\end{equation*}
+
+beschreiben, wobei $k = \frac{2\pi}{\lambda}$ die Wellenzahl mit der Wellenlänge $\lambda$ und $\omega = 2\pi f$ mit der Frequenz $f$ ist.
+$E_0$ entspricht der Amplitude des elektrischen Feldes.
+Der komplexe Brechungsindex 
+
+\begin{equation*}
+n = n_{\mathrm{r}} + \mathrm{i}n_{\mathrm{i}}
+\end{equation*}
+
+mit dem reellen Brechungsindex $n_{\mathrm{r}}$ und dem Absorptionsindex $n_{\mathrm{i}}$ beschreibt für die Welle in Materie 
+
+\begin{equation*}
+E(x,t) = E_0 \, \mathrm{e}^{\mathrm{i}(nkx-\omega t)}.
+\end{equation*}
+
+deren Brechung gemäß dem Snellius'schen Brechungsgesetz 
+
+\begin{equation}
+n_{\mathrm{r},1}\sin(\theta_1)
+= n_{\mathrm{r},2}\sin(\theta_2)
+\label{eq:snellius}
+\end{equation}
+
+an einer Grenzfläche zweier Medien, sowie ihre Abschwächung über den imaginären Beitrag.
+Dieser Sachverhalt ist in \autoref{fig:snellius} gezeigt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{snellius.png}
+    \caption{Brechung einer Welle an der Grenzfläche zweier Medien nach dem Snelliusschen Brechungsgesetz. \cite{snellius_brechung}.}
+    \label{fig:snellius}
+\end{figure}
+
+
+Während für sichtbares Licht für die meisten Materialien der reele Brechungsindex $>1$ ist, ist dieser für Röntgenstrahlung mit dem Brechungsindexdekrement $\delta$
+gemäß 
+
+\begin{equation*}
+n = 1 - \delta + \mathrm{i}\beta
+\end{equation*}
+
+kleiner als 1, was zu einer Brechung vom Lot weg und damit zur Totalreflexion bei Eintritt ins Medium unter kleinen Winkeln führt. Hier ist $n_{\mathrm{i}} = \beta$.
+Es lässt sich ein kritischer Winkel $\theta_{\mathrm{c}}$ definieren, ab dem Totalreflewxion auftritt:
+
+Für eine Messung des Winkels zur Oberfläche gilt genmäß \eqref{eq:snellius} bei Übergang von Luft in das Medium 
+
+\begin{equation*}
+\cos(\theta_{\mathrm{c}}) = 1 - \delta.
+\end{equation*}
+
+Die erste Näherung des Cosinus für kleine Winkel
+
+\begin{equation}
+\cos(\theta_{\mathrm{c}}) \approx 1 - \frac{\theta_{\mathrm{c}}^2}{2}
+\label{eq:kleinwinkel}
+\end{equation}
+
+ermöglicht die Angabe des kritischen Winkels, ab dem Totalreflexion auftritt, nach
+
+\begin{equation*}
+\theta_{\mathrm{c}} \approx \sqrt{2\delta}.
+\end{equation*}
+
+Es lässt sich damit gemäß 
+
+\begin{equation}
+\delta = \frac{\rho_{\mathrm{e}} r_{\mathrm{e}} \lambda^2}{2\pi}
+\label{eq:e_dens}
+\end{equation}
+
+mit dem klassischen Elektronenradius $r_{\mathrm{e}}$ und der Wellenlänge der Röntgenstrahlung $\lambda$ ein Zusammenhang zur Elektronendichte des Materials $\rho_{\mathrm{e}}$
+herstellen. \cite{chen2010}
+
+Die Streugeometrie bei Reflexion lässt sich über denselben Einfalls- wie auch Ausfallswinkel, zu sehen in \autoref{fig:streugeo} beschreiben, sodass stets
+der doppelte Winkel $2 \theta$ zwischen einfallendem und ausfallendem Strahl besteht.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{streugeo.png}
+    \caption{Schematische Darstellung der Reflexion und Brechung von Röntgenstrahlung an einer Materialoberfläche. \cite{yasaka2010}.}
+    \label{fig:streugeo}
+\end{figure}
+
+Der Anteil der reflektierten Strahlung lässt sich über die Fresnel'schen Formeln
+
+\begin{equation}
+\begin{aligned}
+r_{\mathrm{s}} &=
+\frac{n_1\sin(\theta_1)-n_2\sin(\theta_2)}
+{n_1\sin(\theta_1)+n_2\sin(\theta_2)}
+\\[1em]
+r_{\mathrm{p}} &=
+\frac{n_2\sin(\theta_1)-n_1\sin(\theta_2)}
+{n_2\sin(\theta_1)+n_1\sin(\theta_2)}
+\end{aligned}
+\label{eq:fresnel}
+\end{equation}
+
+berechnen, wobei $r_s$ und $r_p$ die Reflexionskoeffizienten für die in Bezug auf die Grenzfläche  parallel (p) und senkrecht (s) polarisierten Anteile 
+der Röntgenstrahlung darstellen und $\alpha_1$ und $\alpha_2$ die zur Oberfläche gemessenen Winkel sind.
+Die Reflektivität als Verhältnis von einfallender zu reflektierter Intensität 
+
+\begin{equation*}
+R = \frac{I_{\mathrm{ref}}}{I_{\mathrm{ein}}}
+\end{equation*}
+
+lässt sich gemäß 
+
+
+\begin{equation*}
+R = |r|^2
+\end{equation*}
+
+berechnen.
+Mit \eqref{eq:snellius} und der Kleinwinkelnäherung \eqref{eq:kleinwinkel} lässt sich der Brechungswinkel $\theta_2$ mit
+
+\begin{equation*}
+\theta_2 \approx \sqrt{\theta_1^2 - 2\delta + 2\mathrm{i}\beta}
+\end{equation*}
+
+und damit für den kleinen streifenden Winkel $\theta_1 \ll 1$ die Fresnelschen Formeln \eqref{eq:fresnel} für den von der Polarisation unabhänigen Reflexionskoeffizient mit
+
+\begin{equation*}
+r = r_{\mathrm{s}} \approx r_{\mathrm{p}} \approx
+\frac{\theta_1-\sqrt{\theta_1^2-2\delta+2\mathrm{i}\beta}}
+{\theta_1+\sqrt{\theta_1^2-2\delta+2\mathrm{i}\beta}}
+\end{equation*}
+
+angeben, wobei $\delta, \beta \ll 1$ für die Röntgenstrahlung angenommen wird.
+
+Der \textit{Wellenvektorübertrag} bei spiegelnder Reflexion wird aus der Differenz aus einfallendem und reflektiertem Wellenvektor nach
+
+\begin{equation*}
+\vec{q} = \vec{k}_{\mathrm{ref}} - \vec{k}_{\mathrm{ein}}
+\end{equation*}
+
+gebildet, es bleibt lediglich die z-Komponente
+
+\begin{equation*}
+\vec{q} = q_z \vec{e}_z
+= \frac{4\pi}{\lambda}\sin(\theta)\,\vec{e}_z
+\end{equation*}
+
+übrig.
+
+
 \subsection{Multischichtsysteme, Kiessig-Oszillationen und Parratt-Algorithmus}
+
+Bei \textit{Multischichtsystemen} findet Reflexion an jeder Grenzschicht statt. Detektiert wird also die Interferenz der an jeder Grenzschicht reflektierten Röntgenwellen, was den
+Informationensgewinn über die Schichtdicken, die Elektronendichte, die Grenzflächenrauigkeit und Dichteunterschiede der einzelnen Schichten durch Untersuchungen der 
+Reflektivitätskurve ermöglicht.
+So kann ein Dispersionsprofil, also die Tiefenverteilung von Dispersionsanteil $\beta(z)$ und Absorptionsanteil $\delta(z)$ im Brechungsindex
+
+\begin{equation*}
+n(z) = 1 - \delta(z) + \mathrm{i}\beta(z)
+\end{equation*}
+
+erstellt werden.
+Die aufgenommene Reflektivitätskuve bei der Messung der Röntgenreflektivität weist so einige Merkmale auf, anhand derer die erwähnten Eigenschaften der Schicht
+berechnet werden können. Eine exemplarische Reflektivitätskuve ist in \autoref{fig:refl_curve} dargestellt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{refl_curve.png}
+    \caption{Schematische Röntgenreflektivitätskurve mit kritischem Winkel, Kiessig-Oszillationen und dem Einfluss der Grenzflächenrauheit \cite{sardela_xrr}.}
+    \label{fig:refl_curve}
+\end{figure}
+
+Die sogenannten \textit{Kiessig-Oszillationen} sind periodische Schwankungen in der Rötngenreflektivität in Abhängigkeit vom Bestrahlungswinkel, die
+durch die Intererenz der Röntgenwellen an einer Grenzschicht entstehen. Die durch die Schicht gelaufene Welle erhält einen Phasenunterschied im Vergleich zur 
+direkt reflektierten Welle, sodass die Breite der Oszillationen oberhalb des kritischen Winkels im Gültigkeitsbereich der Kleinwinkelnäherung
+die Bestimmung der Dicke nach 
+
+\begin{equation*}
+d \approx \frac{\lambda}{2\Delta\theta}
+\end{equation*}
+
+aus der Reflektivitätskurve ermöglicht. \cite[S.~35--36]{dobbelaere2017}
+Die Elektronendichte des Materials lässt sich mit der zuvor erwähnten \eqref{eq:dens} bestimmen.
+Der \textit{Parratt-Algorithmus} ist ein Verfahren zur Modellierung einer theoretischen Reflektivitätskurve, aus der sich Schichtdicken und Oberflächenrauigkeiten
+bestimmen lassen. Der Algorithmus berücksichtigt die Reflexion und Transmission der
+Röntgenstrahlung an den einzelnen Grenzflächen sowie die
+Interferenz der reflektierten Wellen, indem für die ideal glatte Grenzfläche zwischen den Schichten $j$ und $j+1$ ein Reflexionskoeffizient
+
+\begin{equation}
+r_{j,j+1} =
+\frac{k_{z,j}-k_{z,j+1}}
+{k_{z,j}+k_{z,j+1}}
+\label{eq:fresnel-coeff}
+\end{equation}
+
+genähert wird.
+$k_{z,j}$ ist hier die senkrechte Komponente des
+Wellenvektors innerhalb der Schicht $j$.
+Nun wird unter Rekusion von der untersten Schicht aufsteigend die Reflexionsamplitude
+
+\begin{equation}
+\mathcal{R}_j =
+\frac{
+r_{j,j+1}+\mathcal{R}_{j+1}
+\exp(2\mathrm{i}k_{z,j+1}d_{j+1})
+}{
+1+r_{j,j+1}\mathcal{R}_{j+1}
+\exp(2\mathrm{i}k_{z,j+1}d_{j+1})
+}
+\label{eq:parratt}
+\end{equation}
+
+mit $R = |\mathcal{R}_0|^2$ bestimmt, wobei $d_{j+1}$ die Dicke der $j+1$-sten Schicht und $\mathcal{R}_{j+1}$ die Reflexionsamplitude der
+darunterliegenden Schichten sind.
+Die Rauigkeit einer Schicht führt zu einer Verminderung der spiegelnden Reflektivität dieser Schicht und stellt sich in der Reflektivitätskurve
+als Abfall bei steigendem Winkel dar.
+Im Paratt-Algorithmus wird sie durch eine Modifikation nach Névot und Croce der Fresnel-Koeffizienten gemäß 
+
+\begin{equation}
+r_{j,j+1}^{\mathrm{rau}} =
+r_{j,j+1}
+\exp\left(
+-2k_{z,j}k_{z,j+1}\sigma_{j,j+1}^{2}
+\right)
+\label{eq:roughness_mod}
+\end{equation}  
+
+berücksichtigt. Dabei bezeichnet $\sigma_{j,j+1}$ die mittlere quadratische Rauigkeit (RMS-Rauigkeit) der Grenzfläche zwischen den Schichten $j$ und $j+1$.
+Die modifizierten Koeffizienten werden nun in \eqref{eq:parratt} eingesetzt. \cite[Gl.~(3.21)--(3.24)]{lord2025}.  
+Nun lassen sich aus den Fitparametern der so berechneten Reflektivitätskurve anhand der experimentell bestimmten Kurve
+die Parameter der Schichtdicken $d_j$,
+die Grenzflächenrauigkeiten $\sigma_{j,j+1}$ sowie die
+Brechungsindizes $n_j$ der einzelnen Schichten bestimmen.
+Aus dem Realteil des Brechungsindex kann zudem die Elektronendichte der jeweiligen Schicht ermittelt werden.
+
+
+
+
 \subsection{Korrektur durch den Geometriefaktor}
+
+Bei wie in der Röntgenreflektivität verwendeten kleinen Winkeln muss dem Umstand, dass nicht der gesamte Röntgenstrahl auf die Probe trifft, sondern teilweise
+über diese hinweg ragt, Rechnung getragen werden.
+Dies lässt sich durch die Einführung eines \textit{Geometriefaktors} $G$ erreichen, der für kleinere Winkel als dem Geometriewinkel $\alpha_G$, ab dem
+der gesamte Strahl auf die Probe trifft, mit der zuvor berechneten Reflektivität $R$ multipliziert wird.
+Es gilt
+
+\begin{equation}
+G =
+\begin{cases}
+\displaystyle \frac{D\sin(\alpha_i)}{d_0},
+& \alpha_i < \alpha_g \\[6pt]
+1, & \alpha_i \geq \alpha_g,
+\end{cases}
+\label{eq:geom_factor}
+\end{equation}
+
+wobei $D$ der Durchmesser der Probe, $d_0$ die Höhe des Strahls und $\alpha_i$ der Einfallswinkel sind.
+Eine Veranschaulichung des Geometriefaktors ist in \autoref{fig:geom_fakt} gezeigt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{geom_fakt.png}
+    \caption{Veranschaulichung des Geometriewinkels. \cite{anleitungV44}}
+    \label{fig:geom_fakt}
+\end{figure}
+
+
 
 \section{Versuchsaufbau und Durchführung}
 
-\subsection{Justage des Diffraktometers}
+Zur Durchführung des Versuchs wird ein D8-Labordiffraktometer der Firma Bruker-AXS verwendet.
+Dieses ist ein sogenanntes $\theta - \theta$-Diffraktometer, bei dem die Röntgenröhre und der Detektor 
+um den Probentisch drehbar sind und ist in \autoref{fig:diffract} gezeigt.
 
-\begin{table}[h]
+\begin{figure}[H]
     \centering
-    \caption{Verwendete Parameter der Justagescans am D8-Labordiffraktometer.}
-    \label{tab:justage}
-    \begin{tabular}{lccc}
-        \toprule
-        Scantyp & Messbereich & Schrittweite & Messdauer / Punkt \\
-        \midrule
-        Detektorscan & $-0{,}5^\circ$ bis $0{,}5^\circ$ & $0{,}02^\circ$ & $1\,\text{s}$ \\
-        1. Z-Scan & $-1\,\text{mm}$ bis $1\,\text{mm}$ & $0{,}04\,\text{mm}$ & $1\,\text{s}$ \\
-        X-Scan & $-20\,\text{mm}$ bis $20\,\text{mm}$ & $1\,\text{mm}$ & $1\,\text{s}$ \\
-        1. Rockingscan ($2\Theta = 0^\circ$) & $-1^\circ$ bis $1^\circ$ & $0{,}04^\circ$ & $1\,\text{s}$ \\
-        2. Z-Scan & $-0{,}5\,\text{mm}$ bis $0{,}5\,\text{mm}$ & $0{,}02\,\text{mm}$ & $1\,\text{s}$ \\
-        2. Rockingscan ($2\Theta = 0{,}3^\circ$) & $0^\circ$ bis $0{,}3^\circ$ & $0{,}005^\circ$ & $1\,\text{s}$ \\
-        3. Z-Scan ($2\Theta = 0{,}3^\circ$) & $-0{,}5\,\text{mm}$ bis $0{,}5\,\text{mm}$ & $0{,}02\,\text{mm}$ & $1\,\text{s}$ \\
-        3. Rockingscan ($2\Theta = 0{,}5^\circ$) & $0{,}15^\circ$ bis $0{,}35^\circ$ & $0{,}005^\circ$ & $1\,\text{s}$ \\
-        \bottomrule
-    \end{tabular}
-\end{table}
+    \includegraphics[width=0.7\textwidth]{diffract.png}
+    \caption{D8-Labordiffraktometer der Firma Bruker-AXS. \cite{bruker_d8}}
+    \label{fig:diffract}
+\end{figure}
 
-\subsection{Messung des Polystyrolfilms}
+Die von einer Kupferanode emittierte Röntgenstrahlung wird bei einem Anodenstrom von 35mA mit einer Spannung von 35kV erzeugt.
+Wie in \autoref{fig:bruker} wird nach Kollimation des monochromatischen Röntgenstrahls die Reflektivität mittels eines winkelverstellbaren Detektos gemessen.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{bruker.png}
+    \caption{Schematische Darstellung eines $\theta$-$\theta$-Diffraktometers mit beweglicher Röntgenröhre und beweglichem Detektor bei feststehender Probe \cite{bruker_d8_manual}.}
+    \label{fig:bruker}
+\end{figure}
+
+Über das Programm „XRD Commander“ wird das Diffraktometer gesteuert und zunächst justiert.
+Hierbei können sowohl die Position der Röntgenröhre, des Probentisches und des Detektors verändert werden.
+Zunächst muss das Ensemble aus Röhre, Detektor und Tisch juistiert werden. 
+Dazu werden in einem in der Veruschsanleitung vorgeschlagenen Fahrplan, zu sehen in \autoref{just_plan} Justagescans durchgeführt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{just_plan.png}
+    \caption{Justageplan gemäß Versuchsanleitung V44. \cite{anleitungV44}}
+    \label{fig:just_plan}
+\end{figure}
+
+Der \textit{Detektorscan} wird zur Justage des Primärstrahls durchgeführt, indem der Detektor sich in einem kleinen Winkelbereich um die Position
+der Röntgenröhre bewegt und ein Gaußsches Strahlprofil aufgenommen wird. Das Maximum wird als Nulllage des Detektors gewählt.
+Beim \textit{Z-Scan} wird die Probe in ihrer Höhe so verstellt, dass die Intensität des Primärstrahls zur Häfte abgeschattet wird. So wird gewährleistet, dass
+die Probe vollständig im Strahlengang liegt. Ein Vergleich ist in \autoref{fig:zscan} zu sehen.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{zscan.png}
+    \caption{Wahl der Position beim Z-Scan. \cite{anleitungV44}}
+    \label{fig:zscan}
+\end{figure}
+
+Der \textit{X-Scan} wird durchgeführt, um die Probe seitlich senkrecht zur Strahlrichtung zu positionieren. 
+Der \textit{Y-Scan} positioniert die Probe in Richtung des Primärstrahles korrekt.
+Beim \textit{Rockingscan} werden Röntgenröhre und Detektor gleichsinnig um die Probe rotiert, um den Strahl parallel zur Probenoberfläche auszurichten.
+Dies ist in \autoref{fig:rocking} visualisiert.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{rocking.png}
+    \caption{Nach Positionierung mittels Z-Scans wird durch den Rockingscan die Probenoberfläche zum Strahlengang ausgerichtet (rechts). \cite{anleitungV44}}
+    \label{fig:rocking}
+\end{figure}
+
+Beispielmessungen der unterschiedlichen Justagescans sind in \autoref{fig:scan_examp} gezeigt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{scan_examp.png}
+    \caption{"Beispielmessungen der unterschiedlichen Justagescans. Oben links: Detektorscan; Oben rechts: Rockingscan bei 2𝛩 = 0°; Unten: Z-Scan." \cite{anleitungV44}}
+    \label{fig:scan_examp}
+\end{figure}
+
+Nach erfolgreicher Justage beginnt die eigentliche Messung:
+Bestimmt wird dier Reflektivität eines Polymerfilmes auf einem Silizium-Wafer, indem im "Omega/2Theta“-Scanmodus, also unter Eimhaltung der Streugeometrie,
+innerhalb eines eingestellten Winkelintervalls Röntgenröhre und Detektor um die Probenoberfläche rotiert werden und eine Reflexionskurve aufgenommen wird.
+Um die "wahre Reflektivität" zu erhalten wird noch ein zweiter Scan durchgeführt, bei der der Detektorwinkel um 0,1° gegenüber dem Einfallswinkel verschoben
+ist und damit die gestreute Intensität bestimmt wird. Dies wird als "diffuser Scan" bezeichnet und liefert den gestreuten Anteil an der zuvor gemessenen Reflektivität. \cite{anleitungV44}
+
+
+
 
 \newpage
 
@@ -307,12 +713,123 @@ Insgesamt konnten die Schichtdicke, die Dispersionen, die kritischen Winkel sowi
 \newpage
 
 \begin{thebibliography}{9}
+
+
+
     \bibitem{anleitungV44}
     TU Dortmund, Fakultät Physik: \emph{Versuchsanleitung V44 -- Röntgenreflektometrie}.
 
+    \bibitem{spiess2019}
+    Spieß, Lothar; Teichert, Gerd; Schwarzer, Robert; Behnken, Herfried; Genzel, Christoph:
+    \emph{Moderne Röntgenbeugung: Röntgendiffraktometrie für Materialwissenschaftler, Physiker und Chemiker}.
+    3. Auflage, Springer Spektrum, Wiesbaden, 2019.
+    DOI: \url{https://doi.org/10.1007/978-3-8348-8232-5}.
+
+    \bibitem{lecturio_roentgenroehre}
+    Lecturio: \emph{Röntgen: Bildgebende Verfahren}.
+    Lecturio Medizin Magazin, o.~J.
+    \url{https://www.lecturio.de/artikel/medizin/rontgen/}
+    (abgerufen am 17.~Dezember 2026).
+
+    \bibitem{dibblin_xraytube}
+    Dibblin, Connor: \emph{A Medical Student’s Guide to: X-Ray Imaging -- The X-Ray Tube}.
+    Doctor Dibblin, o.~J.
+    \url{https://doctordibblin.com/a-medical-students-guide-to-x-ray-imaging-the-x-ray-tube/}
+    (abgerufen am 17.~Dezember 2026).
+
+    \bibitem{charakteristische_roentgenstrahlung}
+    BiancaHögel.de: \emph{Charakteristische Röntgenstrahlung}.
+    Zuletzt geändert am 21.~Februar 2024.
+    \url{https://www.biancahoegel.de/wissen/strahlung/roentgenstrahlung_charakter.html}
+    (abgerufen am 17.~Dezember 2026).
+
+    \bibitem{wohlschloegl2008}
+    Wohlschlögel, M.; Schülli, T.~U.; Lantz, B.; Welzel, U.:
+    \emph{Application of a single-reflection collimating multilayer optic
+    for X-ray diffraction experiments employing parallel-beam geometry}.
+    Journal of Applied Crystallography 41, S.~124--133, 2008.
+    Abb.~1.
+    \url{https://doi.org/10.1107/S0021889807050005}.
+
+    \bibitem{golden2024}
+    Golden, Teresa D.:
+    \emph{X-ray Diffraction, Lecture 5}.
+    Advanced Analytical Chemistry (CHEM 5570),
+    University of North Texas, 2024, Folie~42.
+    \url{https://sites.cos.unt.edu/~tgolden/courses/Lecture5%205570%20XRD%202024.pdf}
+    (abgerufen am 19.~Dezember 2026).
+
+    \bibitem{schuster_goebel1995}
+    Schuster, M.; Göbel, H.:
+    \emph{Application of Graded Multilayer Optics in X-Ray Diffraction}.
+    Advances in X-Ray Analysis, Bd.~39, S.~57--71, 1995.
+    \url{https://doi.org/10.1154/S037603080002245X}.
+
+    \bibitem{snellius_brechung}
+    Wollschaf: \emph{Snellius-Brechungsgesetz}.
+    Wikimedia Commons, 2009, CC BY-SA 3.0.
+    \url{https://commons.wikimedia.org/wiki/File:Snellius-Brechungsgesetz.svg}.
+    Lizenz \url{https://creativecommons.org/licenses/by-sa/3.0/}.
+    (abgerufen am 19.~Dezember 2026).
+
+    \bibitem{chen2010}
+    Chen, G.~H.; Zambelli, J.; Bevins, N.; Qi, Z.; Li, K.:
+    \emph{X-ray phase sensitive imaging methods: basic physical principles
+    and potential medical applications}.
+    Current Medical Imaging Reviews, Bd.~6, Nr.~2, S.~90--99, 2010.
+    \url{https://doi.org/10.2174/157340510791268533}.
+
+    \bibitem{yasaka2010}
+    Yasaka, Miho:
+    \emph{X-ray thin-film measurement techniques V.
+    X-ray reflectivity measurement}.
+    The Rigaku Journal, Bd.~26, Nr.~2, 2010, Abb.~1.
+    \url{https://labadviser.nanolab.dtu.dk/images/f/fc/X-ray_thin_film_measurements_techniques_V_X-ray_reflectivity_measurements.pdf}
+    (abgerufen am 19.~Dezember 2026).
+
+    \bibitem{sardela_xrr}
+    Sardela, Mauro Jr.: \emph{X-ray Analysis}.
+    Advanced Materials Characterization Workshop (AMC2019),
+    University of Illinois at Urbana-Champaign, 2019, Folie 79.
+    \url{https://amc.mrl.illinois.edu/files/2019/06/X-Ray-Analysis-Mauro-Sardela-Jr.-Ph.D.pdf}
+    (abgerufen am 22.~Dezember 2026).
+
+    \bibitem{dobbelaere2017}
+    Dobbelaere, Thomas:
+    \emph{Plasma-Enhanced Atomic Layer Deposition of
+    Transition Metal Phosphates}.
+    Dissertation, Ghent University, 2017, S.~35--36.
+    \url{https://backoffice.biblio.ugent.be/download/8534242/8534243}
+
+    \bibitem{lord2025}
+    Lord, S. J.:
+    \emph{Characterisation of Static and Dynamic Magnetisation in a
+    Heusler-Based Exchange Coupled Trilayer:
+    The Role of Biquadratic Coupling}.
+    Dissertation, University of Oxford, 2025.
+    \url{https://ora.ox.ac.uk/objects/uuid:abb42313-37d2-474b-907f-228bdfeb1fa9}
+
+    \bibitem{bruker_d8}
+    Bruker:
+    \emph{D8 ADVANCE}.
+    Produktseite, o.~J.
+    \url{https://store.bruker.com/products/d8-advance}
+    (abgerufen am 22.~Dezember 2026).
+
+    \bibitem{bruker_d8_manual}
+    Bruker AXS:
+    \emph{D8 Series -- User Manual: D8 ADVANCE / D8 DISCOVER}.
+    DOC-M88-EXX153, Version 6, Juni 2018,
+    S.~40, Abb.~3.8.
+    \url{https://analytical.sut.ac.th/files/manual/User_Manual%20XRD-D8.pdf}
+    (abgerufen am 22.~Dezember 2026).
+
     \bibitem{Tolan1999}
     Metin Tolan: \emph{X-Ray Scattering from Soft-Matter Thin Films: Materials Science and Basic Research}. Springer-Verlag, Berlin, Heidelberg, 1999.
+
+
 \end{thebibliography}
+
 \newpage
 
 
